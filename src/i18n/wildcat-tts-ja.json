@@ -908,7 +908,7 @@
     "importCopy": {
       "voice": "デフォルトの音声、スタイル、ピッチ、速度、言語、音声の音量",
       "mode": "TTS のオン/オフ、TTS モード、TTS 権限",
-      "reading": "「イベントをアナウンス」「チャットコマンドを読み上げる」「URL全体を読み上げる」、サウンドタグ、エモートの説明などの読み上げオプション",
+      "reading": "イベントの通知、リワード引き換えの通知、チャットコマンドの読み上げ、完全なURLの読み上げ、サウンドタグ、エモートの説明などの読み上げオプション",
       "viewers": "視聴者設定スイッチと「ボットがチャットで応答」スイッチ",
       "spotlight": "スポットライト設定",
       "words": "禁止ワード、発音、不適切表現フィルター"
@@ -946,7 +946,7 @@
     "eventsMessage": "チップまたはメンバーシップにメッセージがある場合、ボットはアナウンスの後にメッセージを読み上げます。禁止ワードを含むメッセージはスキップされます。",
     "viewersTitle": "視聴者",
     "viewers": "視聴者データはプラットフォームごとに独立しています。Twitch視聴者の音声設定はAltStreamには引き継がれません。視聴者の音声、オプトアウト、無視リストはAltStreamアカウントで機能します。",
-    "viewerSettings": "AltStreamの視聴者は<span class=\"inline-code\">!tts</span>チャットコマンドで音声を変更します。現在、視聴者設定用のWebページはTwitch視聴者専用です。",
+    "viewerSettings": "AltStreamの視聴者は、<span class=\"inline-code\">!tts</span> チャットコマンドで音声を変更します。現在、視聴者設定のWebページはTwitchの視聴者専用です。AltStreamでは、<span class=\"inline-code\">!tts preferences</span> コマンドがこれらのチャットコマンドの一覧を返信します。",
     "pronouns": "イベントに付随するメッセージを読み上げる際、ボットは視聴者のAltStreamプロフィールにある代名詞を使用します。",
     "botsTitle": "他のボットからのメッセージ",
     "bots": "デフォルトでは、WildcatTTSはAltStream上のボットからのメッセージを読み上げません。これにはWildcatSageも含まれます。他のボットのメッセージを読み上げるには、ダッシュボードで<strong>ボットのメッセージを読み上げる</strong>をオンにします。WildcatTTSは自身のメッセージを決して読み上げません。",
