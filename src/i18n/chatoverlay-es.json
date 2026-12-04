@@ -23,14 +23,15 @@
     },
     "overview": {
       "title": "Información general",
-      "desc": "Wildcat Chat Overlay muestra mensajes del chat en vivo de Twitch y YouTube en OBS Studio. Puede cambiar su configuración en <a href=\"https://wildcat.chat/chat-overlay/chat-scene-creator.html\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">Chat Scene Creator</a> en la web, o en el panel de configuración de la fuente de navegador de OBS.",
+      "desc": "La superposición de chat de Wildcat muestra los mensajes de chat de Twitch, YouTube Live y AltStream en OBS Studio. Puedes cambiar su configuración en el <a href=\"https://wildcat.chat/chat-overlay/chat-scene-creator.html\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">Creador de escenas de chat</a> en la web o en el panel de configuración de la fuente de navegador de OBS.",
       "getStarted": "Primeros pasos con Chat Overlay"
     },
     "platforms": {
       "title": "Plataformas compatibles",
-      "desc": "El overlay se conecta a Twitch y a YouTube. Seleccione la plataforma en el panel de configuración.",
+      "desc": "La superposición se conecta a Twitch, YouTube y AltStream. Seleccionas la plataforma en el panel de configuración.",
       "twitch": "<strong>Twitch:</strong> Ingrese el nombre de su canal (por ejemplo, <span class=\"inline-code\">wildcatgamer</span>). Las insignias y los emotes se cargan automáticamente.",
-      "youtube": "<strong>YouTube:</strong> El overlay es compatible con el chat en vivo de YouTube para transmisiones públicas y no listadas. Para una transmisión pública, ingrese el nombre de usuario de su canal, el ID del canal, la URL del video o el ID del video. Para una transmisión no listada, ingrese la URL del video. Las transmisiones privadas no son compatibles."
+      "youtube": "<strong>YouTube:</strong> El overlay es compatible con el chat en vivo de YouTube para transmisiones públicas y no listadas. Para una transmisión pública, ingrese el nombre de usuario de su canal, el ID del canal, la URL del video o el ID del video. Para una transmisión no listada, ingrese la URL del video. Las transmisiones privadas no son compatibles.",
+      "altstream": "<strong>AltStream:</strong> Para un canal público, ingresa el nombre de usuario o la URL del canal (por ejemplo, <span class=\"inline-code\">ashe</span>). Las insignias, los emotes, los stickers, los pronombres y los eventos del stream se cargan automáticamente. Para un canal +18 o que requiere inicio de sesión, abre la sección del token del bot en la configuración de Interactuar de OBS y pega un token de bot. El token permanece solo en ese navegador y no se sincroniza con la nube."
     },
     "customization": {
       "title": "Personalización y temas",
@@ -99,6 +100,10 @@
         "toggle": "<strong>Interruptor de emotes de terceros:</strong> El interruptor principal que activa o desactiva todos los emotes de terceros.",
         "channelToggle": "<strong>Mostrar emotes del canal:</strong> Muestra u oculta los emotes de terceros del canal.",
         "filters": "<strong>Filtros de contenido de 7TV:</strong> Oculte emotes sensibles por categoría (Twitch Disallowed, Sexual Content, Epilepsy / Flashing y Edgy / Offensive)."
+      },
+      "altstream": {
+        "title": "Emotes y stickers de AltStream",
+        "desc": "Los emotes de AltStream (<span class=\"inline-code\">:emoteName:</span>) y los stickers de chat se cargan directamente desde AltStream. Los emotes del canal tienen prioridad sobre otros emotes de AltStream cuando dos emotes comparten el mismo nombre."
       }
     },
     "animations": {
@@ -116,7 +121,7 @@
     "config": {
       "title": "Funciones del panel de configuración",
       "desc": "En OBS, haga clic derecho en la fuente de navegador. Luego seleccione <strong>Interactuar</strong> para abrir el panel de configuración. El panel tiene estas opciones:",
-      "feature1": "<strong>Selección de canal:</strong> Seleccione Twitch o YouTube. Luego introduzca la información de su canal para conectarse.",
+      "feature1": "<strong>Selección de canal:</strong> Selecciona Twitch, YouTube o AltStream. Luego ingresa la información de tu canal para conectarte.",
       "feature2": "<strong>Configuración de fuentes:</strong> busque en Google Fonts, establezca el tamaño de fuente y establezca el grosor de fuente.",
       "feature3": "<strong>Diseño de visualización:</strong> seleccione el modo Ventana o el modo Ventana emergente. Configure los colores de fondo, las opacidades, los bordes y las sombras.",
       "feature4": "<strong>Elementos de mensaje y eventos:</strong> muestre u oculte insignias de plataforma, insignias de usuario, super chats, eventos de membresía, pronombres y marcas de tiempo. Active la ampliación de emotes individuales y el desvanecimiento de degradado superior.",
@@ -133,7 +138,7 @@
       "desc": "Con el <a href=\"https://wildcat.chat/chat-overlay/chat-scene-creator.html\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">Chat Scene Creator</a>, puede crear y gestionar escenas de overlay con nombre para diferentes diseños de stream (por ejemplo, Gaming o Just Chatting).",
       "featuresTitle": "Características principales",
       "feature1": "<strong>Gestión de escenas:</strong> cree, duplique y elimine escenas. Importe y exporte archivos de escena JSON. Vincule una escena existente con su token de sincronización.",
-      "feature2": "<strong>Conexión de canal:</strong> introduzca un canal de Twitch o un ID o identificador de canal de YouTube. El cambio se aplica de inmediato.",
+      "feature2": "<strong>Conexión del canal:</strong> Ingresa un canal de Twitch, un ID o identificador de canal de YouTube, o un canal de AltStream. El cambio se aplica de inmediato. Para un canal de AltStream +18 o que requiere inicio de sesión, ingresa el token del bot de forma local en la configuración de Interactuar de OBS.",
       "feature3": "<strong>Configuración visual:</strong> configure Google Fonts, temas predefinidos, temas de IA, temas personalizados predefinidos, colores, imágenes de fondo, opacidades, croma, diseños emergentes, insignias y filtros de emotes.",
       "feature4": "<strong>Vista previa interactiva en vivo:</strong> pruebe su configuración en un cuadro de vista previa en vivo. Establezca el fondo de la vista previa en Oscuro, Claro, Cuadrícula (tablero de ajedrez) o un color personalizado. Cada cambio se muestra en la vista previa de inmediato.",
       "syncTitle": "Sincronización automática en vivo",
@@ -159,12 +164,12 @@
       "colExample": "Ejemplo",
       "sceneEffect": "Carga una escena con nombre. Si omite este parámetro, el overlay carga la escena llamada <span class=\"inline-code\">default</span>.",
       "syncEffect": "Vincula la fuente de navegador a una escena sincronizada en la nube. Lea <strong>Sincronización automática en vivo</strong> para obtener más información.",
-      "demoEffect": "Muestra mensajes de chat de ejemplo. El overlay no se conecta a Twitch ni a YouTube en este modo.",
+      "demoEffect": "Muestra mensajes de chat de ejemplo. La superposición no se conecta a Twitch, YouTube ni AltStream en este modo.",
       "debugEffect": "Muestra mensajes de estado y diagnóstico en pantalla. El overlay oculta estos mensajes de forma predeterminada.",
       "debugTitle": "Mensajes de diagnóstico",
       "debugDesc": "La superposición oculta todos los mensajes de estado de forma predeterminada. Los avisos de conexión y el texto de error no aparecen en su transmisión. El parámetro <span class=\"inline-code\">debug=1</span> muestra estos mensajes sobre su chat.",
       "debugConsole": "La superposición siempre escribe los mismos mensajes en la consola del navegador. Esto se aplica con o sin el parámetro <span class=\"inline-code\">debug</span>.",
-      "debugStatus": "El estado de la conexión para Twitch y YouTube está en el panel de configuración. En OBS, haga clic derecho en la fuente de navegador. Luego seleccione <strong>Interactuar</strong> para verlo. El estado muestra <strong>Conectado</strong>, <strong>Conectando</strong>, <strong>Reconectando</strong> o <strong>Desconectado</strong>.",
+      "debugStatus": "El estado de conexión de Twitch, YouTube y AltStream está en el panel de configuración. En OBS, haz clic derecho en la fuente de navegador. Luego selecciona <strong>Interactuar</strong> para verlo. El estado muestra <strong>Conectado</strong>, <strong>Conectando</strong>, <strong>Reconectando</strong> o <strong>Desconectado</strong>.",
       "debugTip": "Elimine <span class=\"inline-code\">debug=1</span> de la URL antes de transmitir. Los mensajes son visibles para sus espectadores.",
       "demoTitle": "Modo de demostración",
       "demoDesc": "El parámetro <span class=\"inline-code\">demo=1</span> muestra mensajes de chat de prueba en un bucle. La superposición no se conecta a una plataforma de chat y oculta el aviso de conexión. El Chat Scene Creator utiliza este modo para la vista previa en vivo."

@@ -23,14 +23,15 @@
     },
     "overview": {
       "title": "概要",
-      "desc": "Wildcat Chat Overlay は、Twitch および YouTube Live のチャットメッセージを OBS Studio に表示します。設定は、Web 上の <a href=\"https://wildcat.chat/chat-overlay/chat-scene-creator.html\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">Chat Scene Creator</a> または OBS ブラウザソースの設定パネルで変更できます。",
+      "desc": "Wildcatチャットオーバーレイは、OBS StudioにTwitch、YouTube Live、およびAltStreamのチャットメッセージを表示します。設定はウェブ上の<a href=\"https://wildcat.chat/chat-overlay/chat-scene-creator.html\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">Chat Scene Creator</a>、またはOBSブラウザソースの設定パネルで変更できます。",
       "getStarted": "Chat Overlay を始める"
     },
     "platforms": {
       "title": "対応プラットフォーム",
-      "desc": "このオーバーレイは Twitch および YouTube に接続します。設定パネルでプラットフォームを選択します。",
+      "desc": "オーバーレイはTwitch、YouTube、およびAltStreamに接続します。プラットフォームは設定パネルで選択します。",
       "twitch": "<strong>Twitch:</strong> チャンネル名を入力します（例: <span class=\"inline-code\">wildcatgamer</span>）。バッジとエモートは自動的に読み込まれます。",
-      "youtube": "<strong>YouTube:</strong> このオーバーレイは、公開配信および限定公開配信の YouTube ライブチャットに対応しています。公開配信の場合は、チャンネルのユーザー名、チャンネル ID、動画 URL、または動画 ID を入力します。限定公開配信の場合は、動画 URL を入力します。非公開配信には対応していません。"
+      "youtube": "<strong>YouTube:</strong> このオーバーレイは、公開配信および限定公開配信の YouTube ライブチャットに対応しています。公開配信の場合は、チャンネルのユーザー名、チャンネル ID、動画 URL、または動画 ID を入力します。限定公開配信の場合は、動画 URL を入力します。非公開配信には対応していません。",
+      "altstream": "<strong>AltStream:</strong> 公開チャンネルの場合は、ユーザー名またはチャンネルURL（例: <span class=\"inline-code\">ashe</span>）を入力します。バッジ、エモート、ステッカー、代名詞、配信イベントは自動的に読み込まれます。18歳以上限定またはログインが必要なチャンネルの場合は、OBSの対話設定でボットトークンのセクションを開き、ボットトークンを貼り付けます。トークンはそのブラウザ内にのみ保存され、クラウドには同期されません。"
     },
     "customization": {
       "title": "カスタマイズとテーマ",
@@ -99,6 +100,10 @@
         "toggle": "<strong>サードパーティエモート切り替え:</strong> すべてのサードパーティエモートのオンとオフを一括で切り替えるメインスイッチです。",
         "channelToggle": "<strong>チャンネルエモートを表示:</strong> チャンネルのサードパーティエモートの表示または非表示を切り替えます。",
         "filters": "<strong>7TVコンテンツフィルター:</strong> センシティブなエモートをカテゴリ別（Twitch Disallowed、Sexual Content、Epilepsy / Flashing、Edgy / Offensive）に非表示にします。"
+      },
+      "altstream": {
+        "title": "AltStreamエモート &amp; ステッカー",
+        "desc": "AltStreamのエモート（<span class=\"inline-code\">:emoteName:</span>）とチャットステッカーはAltStreamから直接読み込まれます。2つのエモートが同じ名前の場合、チャンネルエモートが他のAltStreamエモートより優先されます。"
       }
     },
     "animations": {
@@ -116,7 +121,7 @@
     "config": {
       "title": "設定パネルの機能",
       "desc": "OBSでブラウザソースを右クリックし、<strong>Interact</strong>を選択して設定パネルを開きます。パネルには以下のオプションがあります:",
-      "feature1": "<strong>チャンネル選択:</strong> TwitchまたはYouTubeを選択します。次にチャンネル情報を入力して接続します。",
+      "feature1": "<strong>チャンネル選択:</strong> Twitch、YouTube、またはAltStreamを選択します。次にチャンネル情報を入力して接続します。",
       "feature2": "<strong>フォント設定:</strong> Google Fontsの検索、フォントサイズの設定、フォントの太さの設定を行います。",
       "feature3": "<strong>表示レイアウト:</strong> ウィンドウモードまたはポップアップモードを選択します。背景色、不透明度、枠線、影を設定します。",
       "feature4": "<strong>メッセージ要素とイベント:</strong> プラットフォームバッジ、ユーザーバッジ、スーパーチャット、メンバーシップイベント、代名詞、タイムスタンプの表示・非表示を切り替えます。単一エモートの拡大や上部グラデーションフェードを有効にします。",
@@ -133,7 +138,7 @@
       "desc": "<a href=\"https://wildcat.chat/chat-overlay/chat-scene-creator.html\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">Chat Scene Creator</a>を使用すると、配信レイアウトごと（例: ゲーム配信や雑談配信）に名前付きのオーバーレイシーンを作成および管理できます。",
       "featuresTitle": "主な機能",
       "feature1": "<strong>シーン管理:</strong> シーンの作成、複製、削除を行います。JSONシーンファイルのインポートとエクスポートが可能です。同期トークンを使用して既存のシーンをリンクします。",
-      "feature2": "<strong>チャンネル接続:</strong> Twitchチャンネル、またはYouTubeのチャンネルIDやハンドルを入力します。変更は即座に適用されます。",
+      "feature2": "<strong>チャンネル接続:</strong> Twitchチャンネル、YouTubeチャンネルIDまたはハンドル、あるいはAltStreamチャンネルを入力します。変更はすぐに適用されます。18歳以上限定またはログインが必要なAltStreamチャンネルの場合は、OBSの対話設定でボットトークンをローカルに入力します。",
       "feature3": "<strong>外観設定:</strong> Google Fonts、プリセットテーマ、AIテーマ、カスタムテーマプリセット、色、背景画像、不透明度、クロマキー、ポップアップレイアウト、バッジ、エモートフィルターを設定します。",
       "feature4": "<strong>インタラクティブなライブプレビュー:</strong> ライブプレビューボックスで設定をテストします。プレビューの背景をダーク、ライト、グリッド（市松模様）、またはカスタムカラーに設定できます。変更は即座にプレビューに反映されます。",
       "syncTitle": "自動ライブ同期",
@@ -159,12 +164,12 @@
       "colExample": "例",
       "sceneEffect": "指定された名前のシーンを読み込みます。このパラメーターを省略した場合、オーバーレイは <span class=\"inline-code\">default</span> という名前のシーンを読み込みます。",
       "syncEffect": "ブラウザソースをクラウド同期されたシーンにリンクします。詳細については<strong>自動ライブ同期</strong>をご覧ください。",
-      "demoEffect": "サンプルのチャットメッセージを表示します。このモードでは、オーバーレイはTwitchやYouTubeに接続しません。",
+      "demoEffect": "サンプルのチャットメッセージを表示します。このモードでは、オーバーレイはTwitch、YouTube、またはAltStreamに接続しません。",
       "debugEffect": "ステータスおよび診断メッセージを画面に表示します。オーバーレイはデフォルトでこれらのメッセージを非表示にします。",
       "debugTitle": "診断メッセージ",
       "debugDesc": "オーバーレイは、デフォルトですべてのステータスメッセージを非表示にします。接続通知やエラーテキストは配信画面に表示されません。パラメーター<span class=\"inline-code\">debug=1</span>を使用すると、これらのメッセージがチャットの上に表示されます。",
       "debugConsole": "オーバーレイは、ブラウザのコンソールに常に同じメッセージを書き込みます。これは<span class=\"inline-code\">debug</span>パラメーターの有無にかかわらず適用されます。",
-      "debugStatus": "TwitchおよびYouTubeの接続ステータスは設定パネルにあります。OBSでブラウザソースを右クリックし、<strong>対話</strong>を選択して確認してください。ステータスには<strong>Connected</strong>、<strong>Connecting</strong>、<strong>Reconnecting</strong>、または<strong>Disconnected</strong>が表示されます。",
+      "debugStatus": "Twitch、YouTube、およびAltStreamの接続ステータスは設定パネルにあります。OBSでブラウザソースを右クリックします。次に<strong>対話</strong>を選択して表示します。ステータスには<strong>接続済み</strong>、<strong>接続中</strong>、<strong>再接続中</strong>、または<strong>切断</strong>が表示されます。",
       "debugTip": "配信前にURLから<span class=\"inline-code\">debug=1</span>を削除してください。メッセージが視聴者に表示されます。",
       "demoTitle": "デモモード",
       "demoDesc": "パラメーター<span class=\"inline-code\">demo=1</span>は、サンプルのチャットメッセージをループ表示します。オーバーレイはチャットプラットフォームに接続せず、接続プロンプトを非表示にします。Chat Scene Creatorは、このモードをライブプレビューに使用します。"

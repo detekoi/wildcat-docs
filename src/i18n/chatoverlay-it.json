@@ -23,14 +23,15 @@
     },
     "overview": {
       "title": "Panoramica",
-      "desc": "Wildcat Chat Overlay mostra i messaggi della chat dal vivo di Twitch e YouTube in OBS Studio. Puoi modificare le impostazioni in <a href=\"https://wildcat.chat/chat-overlay/chat-scene-creator.html\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">Chat Scene Creator</a> sul web, o nel pannello di configurazione della sorgente browser di OBS.",
+      "desc": "Wildcat Chat Overlay mostra i messaggi chat di Twitch, YouTube Live e AltStream in OBS Studio. Puoi modificare le sue impostazioni in <a href=\"https://wildcat.chat/chat-overlay/chat-scene-creator.html\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">Chat Scene Creator</a> sul web o nel pannello di configurazione dell'origine browser di OBS.",
       "getStarted": "Inizia a usare l'overlay chat"
     },
     "platforms": {
       "title": "Supporto piattaforme",
-      "desc": "L'overlay si collega a Twitch e a YouTube. Seleziona la piattaforma nel pannello di configurazione.",
+      "desc": "L'overlay si connette a Twitch, YouTube e AltStream. Seleziona la piattaforma nel pannello di configurazione.",
       "twitch": "<strong>Twitch:</strong> inserisci il nome del tuo canale (ad esempio, <span class=\"inline-code\">wildcatgamer</span>). I badge e le emote si caricano automaticamente.",
-      "youtube": "<strong>YouTube:</strong> l'overlay supporta la chat dal vivo di YouTube per le trasmissioni pubbliche e non in elenco. Per una trasmissione pubblica, inserisci il nome utente del canale, l'ID del canale, l'URL del video o l'ID del video. Per una trasmissione non in elenco, inserisci l'URL del video. Le trasmissioni private non sono supportate."
+      "youtube": "<strong>YouTube:</strong> l'overlay supporta la chat dal vivo di YouTube per le trasmissioni pubbliche e non in elenco. Per una trasmissione pubblica, inserisci il nome utente del canale, l'ID del canale, l'URL del video o l'ID del video. Per una trasmissione non in elenco, inserisci l'URL del video. Le trasmissioni private non sono supportate.",
+      "altstream": "<strong>AltStream:</strong> per un canale pubblico, inserisci il nome utente o l'URL del canale (ad esempio, <span class=\"inline-code\">ashe</span>). Badge, emote, sticker, pronomi ed eventi dello stream si caricano automaticamente. Per un canale 18+ o che richiede l'accesso, apri la sezione del token del bot nelle impostazioni Interagisci di OBS e incolla un token del bot. Il token rimane solo in quel browser e non si sincronizza nel cloud."
     },
     "customization": {
       "title": "Personalizzazione e temi",
@@ -99,6 +100,10 @@
         "toggle": "<strong>Attivazione emote di terze parti:</strong> L'interruttore principale che attiva o disattiva tutte le emote di terze parti.",
         "channelToggle": "<strong>Mostra emote di canale:</strong> Mostra o nasconde le emote di terze parti del canale.",
         "filters": "<strong>Filtri contenuti 7TV:</strong> Nascondi le emote sensibili per categoria (Twitch Disallowed, Sexual Content, Epilepsy / Flashing ed Edgy / Offensive)."
+      },
+      "altstream": {
+        "title": "Emote e sticker di AltStream",
+        "desc": "Le emote di AltStream (<span class=\"inline-code\">:emoteName:</span>) e gli sticker della chat si caricano direttamente da AltStream. Le emote del canale hanno la priorità sulle altre emote di AltStream quando due emote hanno lo stesso nome."
       }
     },
     "animations": {
@@ -116,7 +121,7 @@
     "config": {
       "title": "Funzionalità del pannello di configurazione",
       "desc": "In OBS, fai clic con il tasto destro sulla fonte Browser Source. Quindi seleziona <strong>Interact</strong> per aprire il pannello di configurazione. Il pannello include queste opzioni:",
-      "feature1": "<strong>Selezione del canale:</strong> Seleziona Twitch o YouTube. Quindi inserisci le informazioni del tuo canale per connetterti.",
+      "feature1": "<strong>Selezione del canale:</strong> seleziona Twitch, YouTube o AltStream. Poi inserisci le informazioni del canale per connetterti.",
       "feature2": "<strong>Impostazioni carattere:</strong> Cerca Google Fonts, imposta la dimensione del carattere e imposta lo spessore del carattere.",
       "feature3": "<strong>Layout di visualizzazione:</strong> Seleziona la modalità Finestra o la modalità Popup. Imposta i colori di sfondo, l'opacità, i bordi e le ombre.",
       "feature4": "<strong>Elementi del messaggio ed eventi:</strong> Mostra o nascondi i badge della piattaforma, i badge utente, i super chat, gli eventi di abbonamento, i pronomi e i timestamp. Attiva l'ingrandimento delle singole emote e la sfumatura con gradiente superiore.",
@@ -133,7 +138,7 @@
       "desc": "Con il <a href=\"https://wildcat.chat/chat-overlay/chat-scene-creator.html\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">Chat Scene Creator</a>, puoi creare e gestire scene di overlay denominate per diversi layout di streaming (ad esempio, Gaming o Just Chatting).",
       "featuresTitle": "Funzionalità principali",
       "feature1": "<strong>Gestione delle scene:</strong> Crea, duplica ed elimina le scene. Importa ed esporta i file di scena JSON. Collega una scena esistente tramite il relativo token di sincronizzazione.",
-      "feature2": "<strong>Connessione del canale:</strong> Inserisci un canale Twitch oppure l'ID o l'handle di un canale YouTube. La modifica viene applicata immediatamente.",
+      "feature2": "<strong>Connessione al canale:</strong> inserisci un canale Twitch, un ID o handle di un canale YouTube oppure un canale AltStream. La modifica si applica immediatamente. Per un canale AltStream 18+ o che richiede l'accesso, inserisci il token del bot localmente nelle impostazioni Interagisci di OBS.",
       "feature3": "<strong>Impostazioni visive:</strong> Imposta Google Fonts, temi predefiniti, temi AI, preset di temi personalizzati, colori, immagini di sfondo, opacità, chroma key, layout popup, badge e filtri delle emote.",
       "feature4": "<strong>Anteprima interattiva in tempo reale:</strong> Prova le tue impostazioni in un riquadro di anteprima in tempo reale. Imposta lo sfondo dell'anteprima su Scuro, Chiaro, Griglia (Scacchiera) o un colore personalizzato. Ogni modifica viene mostrata immediatamente nell'anteprima.",
       "syncTitle": "Sincronizzazione automatica in tempo reale",
@@ -159,12 +164,12 @@
       "colExample": "Esempio",
       "sceneEffect": "Carica una scena denominata. Se ometti questo parametro, l'overlay carica la scena denominata <span class=\"inline-code\">default</span>.",
       "syncEffect": "Collega la sorgente browser a una scena sincronizzata nel cloud. Leggi <strong>Sincronizzazione automatica in tempo reale</strong> per ulteriori informazioni.",
-      "demoEffect": "Mostra messaggi di chat di esempio. In questa modalità l'overlay non si connette a Twitch o YouTube.",
+      "demoEffect": "Mostra messaggi chat di esempio. In questa modalità l'overlay non si connette a Twitch, YouTube o AltStream.",
       "debugEffect": "Mostra i messaggi di stato e diagnostica sullo schermo. L'overlay nasconde questi messaggi per impostazione predefinita.",
       "debugTitle": "Messaggi di diagnostica",
       "debugDesc": "L'overlay nasconde tutti i messaggi di stato come impostazione predefinita. Gli avvisi di connessione e il testo degli errori non compaiono nello stream. Il parametro <span class=\"inline-code\">debug=1</span> mostra questi messaggi sopra la chat.",
       "debugConsole": "L'overlay scrive sempre gli stessi messaggi nella console del browser. Questo si applica con o senza il parametro <span class=\"inline-code\">debug</span>.",
-      "debugStatus": "Lo stato della connessione per Twitch e YouTube si trova nel pannello di configurazione. In OBS, fai clic con il pulsante destro del mouse sulla sorgente browser. Poi seleziona <strong>Interagisci</strong> per visualizzarlo. Lo stato mostra <strong>Connesso</strong>, <strong>Connessione in corso</strong>, <strong>Riconnessione in corso</strong> o <strong>Disconnesso</strong>.",
+      "debugStatus": "Lo stato della connessione per Twitch, YouTube e AltStream si trova nel pannello di configurazione. In OBS, fai clic con il pulsante destro del mouse sull'origine browser. Poi seleziona <strong>Interagisci</strong> per vederlo. Lo stato mostra <strong>Connesso</strong>, <strong>Connessione in corso</strong>, <strong>Riconnessione in corso</strong> o <strong>Disconnesso</strong>.",
       "debugTip": "Rimuovi <span class=\"inline-code\">debug=1</span> dall'URL prima di avviare lo streaming. I messaggi sono visibili agli spettatori.",
       "demoTitle": "Modalità demo",
       "demoDesc": "Il parametro <span class=\"inline-code\">demo=1</span> mostra messaggi di chat di esempio in sequenza continua. L'overlay non si connette a una piattaforma di chat e nasconde la richiesta di connessione. Chat Scene Creator usa questa modalità per l'anteprima in tempo reale."
