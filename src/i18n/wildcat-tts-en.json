@@ -908,7 +908,7 @@
     "importCopy": {
       "voice": "The default voice, style, pitch, speed, language, and voice volumes",
       "mode": "TTS on or off, the TTS mode, and the TTS permission",
-      "reading": "The reading options, such as Announce Events, Read Chat Commands, Read Full URLs, sound tags, and emote descriptions",
+      "reading": "The reading options, such as Announce Events, Announce Reward Redeems, Read Chat Commands, Read Full URLs, sound tags, and emote descriptions",
       "viewers": "The viewer preferences switch and the Bot Responds in Chat switch",
       "spotlight": "The Spotlight settings",
       "words": "Banned words, pronunciations, and the profanity filter"
@@ -946,7 +946,7 @@
     "eventsMessage": "If a tip or a membership has a message, the bot reads the message after the announcement. The bot skips a message that has a banned word.",
     "viewersTitle": "Viewers",
     "viewers": "Viewer data is separate on each platform. The voice settings of a Twitch viewer do not carry over to AltStream. Viewer voices, opt-outs, and ignore lists work with AltStream accounts.",
-    "viewerSettings": "An AltStream viewer changes the voice with <span class=\"inline-code\">!tts</span> chat commands. For now, the web page for viewer settings is for Twitch viewers only.",
+    "viewerSettings": "An AltStream viewer changes the voice with <span class=\"inline-code\">!tts</span> chat commands. For now, the web page for viewer settings is for Twitch viewers only. On AltStream, the <span class=\"inline-code\">!tts preferences</span> command replies with the list of these chat commands.",
     "pronouns": "When the bot reads a message that came with an event, it uses the pronouns from the AltStream profile of the viewer.",
     "botsTitle": "Messages From Other Bots",
     "bots": "By default, WildcatTTS does not read messages from bots on AltStream. This includes WildcatSage. To read the messages of other bots, turn on <strong>Read Bot Messages</strong> in the dashboard. WildcatTTS never reads its own messages.",
