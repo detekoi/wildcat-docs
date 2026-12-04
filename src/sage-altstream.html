@@ -1,0 +1,204 @@
+---
+layout: docs.njk
+navId: sage-altstream
+catalog: botcommands
+title: "Set up on AltStream – Wildcat Docs"
+description: "Use WildcatSage in an AltStream channel with a bot token. You do not need a Twitch account."
+toc:
+  - ["altstream-sage-who", "altstreamSage.whoTitle", "Who This Is For"]
+  - ["altstream-sage-approval", "altstreamSage.approvalTitle", "Before You Start"]
+  - ["altstream-sage-setup", "altstreamSage.setupTitle", "Set Up the Bot"]
+  - ["altstream-sage-security", "altstreamSage.securityTitle", "Keep the Token Private"]
+  - ["altstream-sage-import", "altstreamSage.importTitle", "Import From Twitch"]
+  - ["altstream-sage-checkin", "altstreamSage.checkinTitle", "Daily Check-In Reward"]
+  - ["altstream-sage-events", "altstreamSage.eventsTitle", "Stream Events"]
+  - ["altstream-sage-viewers", "altstreamSage.viewersTitle", "Viewers"]
+  - ["altstream-sage-differences", "altstreamSage.differencesTitle", "Differences From Twitch"]
+  - ["altstream-sage-troubleshooting", "altstreamSage.troubleshootingTitle", "Troubleshooting"]
+---
+<section id="altstream-sage" class="section">
+    <h2 data-i18n="altstreamSage.title">WildcatSage on AltStream</h2>
+    <p data-i18n="altstreamSage.intro"><a href="https://altstream.online/" class="default-link-style" target="_blank" rel="noopener noreferrer">AltStream</a> is a streaming platform. WildcatSage works in AltStream chat. You do not need a Twitch account.</p>
+
+    <h3 id="altstream-sage-who" data-i18n="altstreamSage.whoTitle">Who This Is For</h3>
+    <p data-i18n="altstreamSage.who">This page is for streamers on AltStream. If you stream on Twitch, read <a href="sage-setup.html" class="default-link-style">Set up the dashboard</a>. If you stream on both platforms, read both pages. Each platform has its own channel settings.</p>
+
+    <h3 id="altstream-sage-approval" data-i18n="altstreamSage.approvalTitle">Before You Start</h3>
+    <p data-i18n="altstreamSage.approval">WildcatSage is invite-only on AltStream, as on Twitch. WildcatSage must approve your channel before you can sign in. If the dashboard says that your channel is not approved, <a href="https://parfaitfair.com/#contact" class="default-link-style" target="_blank" rel="noopener noreferrer">request access through the contact form</a>.</p>
+
+    <h3 id="altstream-sage-setup" data-i18n="altstreamSage.setupTitle">Set Up the Bot</h3>
+    <ol>
+        <li data-i18n="altstreamSage.steps.create">In AltStream, go to <strong>Settings</strong>, and then select <strong>Channel Bots</strong>. Find the section <strong>Channel Bot Tokens &amp; API Access</strong>.</li>
+        <li data-i18n="altstreamSage.steps.name">In the <strong>Bot Name</strong> box, type <span class="inline-code">WildcatBot</span>. Select <strong>Generate Bot Token</strong>.</li>
+        <li data-i18n="altstreamSage.steps.owner">Create the token with the account that owns the channel. The dashboard refuses a token from another account, for example a moderator account.</li>
+        <li data-i18n="altstreamSage.steps.copy">Copy the whole token. The token starts with <span class="inline-code">as_bot_</span>.</li>
+        <li data-i18n="altstreamSage.steps.open">Go to the <a href="https://bot.wildcat.chat/" class="default-link-style" target="_blank" rel="noopener noreferrer">WildcatSage dashboard</a>.</li>
+        <li data-i18n="altstreamSage.steps.choose">Select <strong>Sign in with AltStream</strong>.</li>
+        <li data-i18n="altstreamSage.steps.paste">Paste the token in the <strong>AltStream bot token</strong> box. Select <strong>Sign in</strong>.</li>
+        <li data-i18n="altstreamSage.steps.add">Select <strong>Add bot to my channel</strong>.</li>
+    </ol>
+    <p data-i18n="altstreamSage.setupNote">The bot writes in your chat under the name that you type in the <strong>Bot Name</strong> box, with a BOT badge. If no other streamer on AltStream uses a name as their own name, you can use that name for the bot. There is no separate bot account. You do not invite the bot and you do not make it a moderator.</p>
+    <p data-i18n="altstreamSage.sameToken">Create a separate token for each product, with a different name. Name the token for WildcatTTS <span class="inline-code">WildcatTTS</span>. Each bot then shows under its own name in chat. See <a href="tts-altstream.html" class="default-link-style">WildcatTTS on AltStream</a>.</p>
+
+    <h3 id="altstream-sage-security" data-i18n="altstreamSage.securityTitle">Keep the Token Private</h3>
+    <p data-i18n="altstreamSage.security">Anyone who has your bot token can open your dashboard. Keep the token private. To end access, follow these steps:</p>
+    <ol>
+        <li data-i18n="altstreamSage.revoke.delete">In AltStream, go to <strong>Settings</strong>, and then select <strong>Channel Bots</strong>. Next to the token under <strong>Active Channel Bot Tokens</strong>, select <strong>Revoke</strong>.</li>
+        <li data-i18n="altstreamSage.revoke.create">Generate a new token.</li>
+        <li data-i18n="altstreamSage.revoke.signIn">Sign in to the dashboard again with the new token.</li>
+    </ol>
+    <p data-i18n="altstreamSage.securityResult">The bot cannot post in your chat with a revoked token. The dashboard signs you out and asks for a new token. If the bot is on, it uses the new token after you sign in.</p>
+
+    <h3 id="altstream-sage-import" data-i18n="altstreamSage.importTitle">Import From Twitch</h3>
+    <p data-i18n="altstreamSage.importIntro">If you also use WildcatSage on Twitch, you can copy that setup to your AltStream channel. You can do this one time.</p>
+    <ol>
+        <li data-i18n="altstreamSage.importSteps.signIn">Sign in to the dashboard with your AltStream token.</li>
+        <li data-i18n="altstreamSage.importSteps.select">In the <strong>Import from Twitch</strong> card, select <strong>Import from Twitch</strong>.</li>
+        <li data-i18n="altstreamSage.importSteps.confirm">In the dialog box that opens, select <strong>OK</strong>.</li>
+        <li data-i18n="altstreamSage.importSteps.twitch">Sign in with Twitch. The dashboard asks Twitch only who you are, and it does not keep the sign-in.</li>
+        <li data-i18n="altstreamSage.importSteps.result">Read the result. The dashboard tells you how many items it copied and how many it skipped.</li>
+    </ol>
+    <p data-i18n="altstreamSage.importCopied">The import copies these items:</p>
+    <ul>
+        <li data-i18n="altstreamSage.importCopy.custom">Custom commands</li>
+        <li data-i18n="altstreamSage.importCopy.builtin">The on and off settings of built-in commands</li>
+        <li data-i18n="altstreamSage.importCopy.timers">Timed messages</li>
+        <li data-i18n="altstreamSage.importCopy.autochat">Auto-chat settings and stream event settings</li>
+        <li data-i18n="altstreamSage.importCopy.language">Bot language</li>
+        <li data-i18n="altstreamSage.importCopy.deslop">The De-Slop setting</li>
+        <li data-i18n="altstreamSage.importCopy.personality">Bot personality</li>
+        <li data-i18n="altstreamSage.importCopy.games">Settings for chat games and timed games</li>
+        <li data-i18n="altstreamSage.importCopy.quotes">Quotes</li>
+        <li data-i18n="altstreamSage.importCopy.checkin">The reply text and the AI settings of the Daily Check-In</li>
+    </ul>
+    <p data-i18n="altstreamSage.importNotCopied">The import does not copy these items:</p>
+    <ul>
+        <li data-i18n="altstreamSage.importSkip.memory">Channel memory. The memories name viewers, and a viewer has a different ID on each platform.</li>
+        <li data-i18n="altstreamSage.importSkip.viewers">Viewer data, such as game scores, translation settings, and check-in counts</li>
+        <li data-i18n="altstreamSage.importSkip.reward">The Twitch reward of the Daily Check-In. The check-in starts switched off. Choose an AltStream reward first.</li>
+    </ul>
+    <p data-i18n="altstreamSage.importExisting">The import never replaces anything. If your AltStream channel already has a group of settings, the import skips the whole group. Import before you change settings in your AltStream channel. The dashboard does not change your Twitch channel. After the import, the button turns off.</p>
+
+    <h3 id="altstream-sage-checkin" data-i18n="altstreamSage.checkinTitle">Daily Check-In Reward</h3>
+    <p data-i18n="altstreamSage.checkinIntro">WildcatSage cannot create rewards on AltStream. You create the reward in AltStream, and then you choose it in the dashboard.</p>
+    <ol>
+        <li data-i18n="altstreamSage.checkinSteps.create">In AltStream, go to <strong>Settings</strong>, and then select <strong>Channel Points</strong>. Create the reward that viewers redeem to check in.</li>
+        <li data-i18n="altstreamSage.checkinSteps.card">In the dashboard, go to the <strong>Daily Check-In</strong> card.</li>
+        <li data-i18n="altstreamSage.checkinSteps.refresh">Select <strong>Refresh list</strong>.</li>
+        <li data-i18n="altstreamSage.checkinSteps.choose">In the <strong>AltStream reward</strong> list, choose your reward.</li>
+        <li data-i18n="altstreamSage.checkinSteps.save">Turn on the check-in. Select <strong>Save</strong>.</li>
+    </ol>
+    <p data-i18n="altstreamSage.checkinResult">When a viewer redeems the reward, the bot records the check-in, replies in chat, and marks the redemption as fulfilled. If the bot cannot record the check-in, it refunds the points to the viewer. The title and the cost of the reward belong to AltStream. For the reply text and the variables, see <a href="sage-checkin.html" class="default-link-style">Daily check-in</a>.</p>
+
+    <h3 id="altstream-sage-events" data-i18n="altstreamSage.eventsTitle">Stream Events</h3>
+    <p data-i18n="altstreamSage.eventsIntro">WildcatSage can write a message in chat for these AltStream events:</p>
+    <ul>
+        <li data-i18n="altstreamSage.events.tips">Ko-fi tips</li>
+        <li data-i18n="altstreamSage.events.members">Memberships (subscriptions)</li>
+        <li data-i18n="altstreamSage.events.shop">Shop orders</li>
+        <li data-i18n="altstreamSage.events.raids">Incoming raids</li>
+    </ul>
+    <p data-i18n="altstreamSage.eventsSwitches">In the <strong>Stream Events</strong> card, the <strong>Subscriptions, Tips, and Purchases</strong> switch controls the messages for tips, memberships, and shop orders. The <strong>Raids</strong> switch controls the messages for raids.</p>
+    <p data-i18n="altstreamSage.eventsShoutout">The shoutout option of the <span class="inline-code">!so</span> command controls the shoutout card of AltStream. The raid shoutout uses the same card. The <strong>Shout out raiders</strong> option is off by default.</p>
+    <p data-i18n="altstreamSage.eventsNone">AltStream has no follow events and no gift subscription events. The dashboard does not show the <strong>New Followers</strong> switch or the <strong>Ad Notifications</strong> card.</p>
+
+    <h3 id="altstream-sage-viewers" data-i18n="altstreamSage.viewersTitle">Viewers</h3>
+    <p data-i18n="altstreamSage.viewers">Viewer data is separate on each platform. Two viewers with the same name on different platforms are different people to the bot. Memories, game scores, translation settings, and check-in counts do not carry over.</p>
+    <p data-i18n="altstreamSage.pronouns">The bot reads the pronouns of a viewer from the AltStream profile of the viewer.</p>
+
+    <h3 id="altstream-sage-differences" data-i18n="altstreamSage.differencesTitle">Differences From Twitch</h3>
+    <p data-i18n="altstreamSage.differencesIntro">These features work on Twitch. On AltStream, they work in a different way or they are not available.</p>
+    <table class="wch-rowtable">
+        <caption class="visually-hidden" data-i18n="altstreamSage.differencesCaption">Differences between Twitch and AltStream for WildcatSage</caption>
+        <thead>
+            <tr>
+                <th scope="col" data-i18n="altstreamSage.table.feature">Feature</th>
+                <th scope="col" data-i18n="altstreamSage.table.twitch">Twitch</th>
+                <th scope="col" data-i18n="altstreamSage.table.altstream">AltStream</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.signIn.feature">Sign-in</th>
+                <td data-i18n="altstreamSage.diff.signIn.twitch">Sign in with Twitch</td>
+                <td data-i18n="altstreamSage.diff.signIn.altstream">Sign in with a bot token</td>
+            </tr>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.account.feature">Bot account</th>
+                <td data-i18n="altstreamSage.diff.account.twitch">The WildcatSage account. If the bot does not answer, make it a moderator.</td>
+                <td data-i18n="altstreamSage.diff.account.altstream">The name of your token, with a BOT badge. No moderator step.</td>
+            </tr>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.reward.feature">Daily Check-In reward</th>
+                <td data-i18n="altstreamSage.diff.reward.twitch">The dashboard creates the reward.</td>
+                <td data-i18n="altstreamSage.diff.reward.altstream">You create the reward in AltStream and choose it in the dashboard.</td>
+            </tr>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.events.feature">Stream event messages</th>
+                <td data-i18n="altstreamSage.diff.events.twitch">Followers, subscriptions, gift subscriptions, raids</td>
+                <td data-i18n="altstreamSage.diff.events.altstream">Tips, memberships, shop orders, raids</td>
+            </tr>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.follows.feature">Follow events</th>
+                <td data-i18n="altstreamSage.diff.follows.twitch">Yes</td>
+                <td data-i18n="altstreamSage.diff.follows.altstream">Not available</td>
+            </tr>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.gifts.feature">Gift subscriptions</th>
+                <td data-i18n="altstreamSage.diff.gifts.twitch">Yes</td>
+                <td data-i18n="altstreamSage.diff.gifts.altstream">Not available</td>
+            </tr>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.ads.feature">Ad notifications</th>
+                <td data-i18n="altstreamSage.diff.ads.twitch">Yes</td>
+                <td data-i18n="altstreamSage.diff.ads.altstream">Not available</td>
+            </tr>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.followage.feature"><span class="inline-code">!followage</span> and <span class="inline-code">$(followage)</span></th>
+                <td data-i18n="altstreamSage.diff.followage.twitch">Yes</td>
+                <td data-i18n="altstreamSage.diff.followage.altstream">Not available. The bot says so in chat.</td>
+            </tr>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.analyze.feature"><span class="inline-code">!game analyze</span></th>
+                <td data-i18n="altstreamSage.diff.analyze.twitch">Yes</td>
+                <td data-i18n="altstreamSage.diff.analyze.altstream">Not available. The bot says so in chat.</td>
+            </tr>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.shared.feature">Shared chat</th>
+                <td data-i18n="altstreamSage.diff.shared.twitch">Yes</td>
+                <td data-i18n="altstreamSage.diff.shared.altstream">Not available</td>
+            </tr>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.vip.feature">VIP role</th>
+                <td data-i18n="altstreamSage.diff.vip.twitch">Yes. A command can need the VIP level.</td>
+                <td data-i18n="altstreamSage.diff.vip.altstream">Not available</td>
+            </tr>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.shoutout.feature"><span class="inline-code">!so</span> shoutout</th>
+                <td data-i18n="altstreamSage.diff.shoutout.twitch">The Twitch Shoutout</td>
+                <td data-i18n="altstreamSage.diff.shoutout.altstream">The shoutout card of AltStream</td>
+            </tr>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.announcements.feature">Highlighted bot announcements</th>
+                <td data-i18n="altstreamSage.diff.announcements.twitch">The bot uses Twitch announcements for some messages.</td>
+                <td data-i18n="altstreamSage.diff.announcements.altstream">The bot posts normal chat messages.</td>
+            </tr>
+            <tr>
+                <th scope="row" data-i18n="altstreamSage.diff.pronouns.feature">Pronouns</th>
+                <td data-i18n="altstreamSage.diff.pronouns.twitch">From the pronoun service for Twitch</td>
+                <td data-i18n="altstreamSage.diff.pronouns.altstream">From the AltStream profile of the viewer</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 id="altstream-sage-troubleshooting" data-i18n="altstreamSage.troubleshootingTitle">Troubleshooting</h3>
+    <ul>
+        <li><strong data-i18n="altstreamSage.trouble.approvalQ">The dashboard says that your channel is not approved?</strong> <span data-i18n="altstreamSage.trouble.approvalA">WildcatSage approves channels one at a time. <a href="https://parfaitfair.com/#contact" class="default-link-style" target="_blank" rel="noopener noreferrer">Request access through the contact form</a>. After WildcatSage approves your channel, sign in again.</span></li>
+        <li><strong data-i18n="altstreamSage.trouble.tokenQ">The dashboard refuses your token?</strong> <span data-i18n="altstreamSage.trouble.tokenA">Copy the whole token. It starts with <span class="inline-code">as_bot_</span>. Create the token with the account that owns the channel. If you revoked the token in AltStream, generate a new one. If the dashboard says that AltStream did not answer, wait one minute and try again.</span>. Create the token with the account that owns the channel. If you deleted the token in AltStream, create a new one. If the dashboard says that AltStream did not answer, wait one minute and try again.</span></li>
+        <li><strong data-i18n="altstreamSage.trouble.signedOutQ">The dashboard signs you out?</strong> <span data-i18n="altstreamSage.trouble.signedOutA">AltStream no longer accepts your token, or the dashboard has no token for your channel. Generate a new bot token in AltStream and sign in again.</span></li>
+        <li><strong data-i18n="altstreamSage.trouble.silentQ">The bot does not answer in chat?</strong> <span data-i18n="altstreamSage.trouble.silentA">Make sure that the dashboard shows the bot as on. If it does not, select <strong>Add bot to my channel</strong>. If the dashboard says that the bot cannot connect to your AltStream chat, wait one minute and try again. If you revoked the token, generate a new one and sign in again. If you turned off a command in the dashboard, the bot ignores that command.</span></li>
+        <li><strong data-i18n="altstreamSage.trouble.rewardQ">The Daily Check-In list has no rewards?</strong> <span data-i18n="altstreamSage.trouble.rewardA">Create the reward in AltStream. Then select <strong>Refresh list</strong> in the dashboard.</span></li>
+        <li><strong data-i18n="altstreamSage.trouble.unsupportedQ">A command says that it is not available on AltStream?</strong> <span data-i18n="altstreamSage.trouble.unsupportedA">The command needs a feature that AltStream does not have. See the table of differences on this page.</span></li>
+        <li><strong data-i18n="altstreamSage.trouble.helpQ">Need help?</strong> <span data-i18n="altstreamSage.trouble.helpA">Contact the developer through the <a href="https://parfaitfair.com/#contact" class="default-link-style" target="_blank" rel="noopener noreferrer">contact form</a>.</span></li>
+    </ul>
+</section>

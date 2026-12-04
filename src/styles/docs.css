@@ -805,7 +805,8 @@ dialog.wch-search::backdrop {
     min-width: 640px;
 }
 
-.wch-prose:not(.wch-commands) .section .wch-voicetable tbody th {
+.wch-prose:not(.wch-commands) .section .wch-voicetable tbody th,
+.wch-prose:not(.wch-commands) .section .wch-rowtable tbody th {
     font-family: var(--wc-font-body);
     font-size: inherit;
     font-weight: 600;

@@ -576,7 +576,8 @@
       "manageRedemptions": "Crea y administra recompensas de puntos de canal para funciones como el check-in diario."
     },
     "noteLabel": "Nota:",
-    "noteText": "WildcatSage está disponible actualmente solo por invitación. Si tu canal no aparece en el panel, <a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">solicita acceso mediante el formulario de contacto</a>."
+    "noteText": "WildcatSage está disponible actualmente solo por invitación. Si tu canal no aparece en el panel, <a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">solicita acceso mediante el formulario de contacto</a>.",
+    "altstreamNote": "Si tu canal está en AltStream, inicias sesión con un token de bot y no con Twitch. Los permisos de Twitch de esta página no se aplican. Consulta <a href=\"sage-altstream.html\" class=\"default-link-style\">Configurar en AltStream</a>."
   },
   "botPersonality": {
     "title": "Personalidad del Bot",
@@ -738,7 +739,8 @@
     "requirementLabel": "Requisito:",
     "requirementText": "Debes tener el estado de Afiliado o Socio de Twitch para crear recompensas de puntos de canal.",
     "aiExamplePrompt": "<strong>Prompt en modo IA:</strong> <code>Escribe un mensaje de felicitación breve y divertido para $(user) en su check-in número $(checkin_count).</code>",
-    "aiExampleOutput": "<strong>Salida:</strong> <em>\"WildcatGamer, ¿14 días seguidos? ¡Estás imparable! A este paso superarás al sol. ☀️\"</em> — las respuestas varían con cada uso."
+    "aiExampleOutput": "<strong>Salida:</strong> <em>\"WildcatGamer, ¿14 días seguidos? ¡Estás imparable! A este paso superarás al sol. ☀️\"</em> — las respuestas varían con cada uso.",
+    "altstreamNote": "En AltStream, el panel no crea la recompensa. Creas la recompensa en AltStream y la eliges en el panel. Consulta <a href=\"sage-altstream.html#altstream-sage-checkin\" class=\"default-link-style\">Recompensa del Check-In diario</a> en la página de AltStream."
   },
   "botLanguage": {
     "title": "Idioma del bot",
@@ -783,5 +785,184 @@
     "dashboardIntro": "El panel tiene su propia configuración de idioma. Esta configuración es independiente del idioma del bot.",
     "dashboardPicker": "El selector de idioma está en la esquina inferior de cada página del panel. El panel usa el idioma de su navegador hasta que elija una opción.",
     "dashboardUrl": "Para ver una página en un idioma diferente, añada <span class=\"inline-code\">?lang=ja</span> al final de la dirección."
+  },
+  "altstreamSage": {
+    "title": "WildcatSage en AltStream",
+    "intro": "<a href=\"https://altstream.online/\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">AltStream</a> es una plataforma de streaming. WildcatSage funciona en el chat de AltStream. No necesitas una cuenta de Twitch.",
+    "whoTitle": "Para quién es esta página",
+    "who": "Esta página es para quienes hacen streaming en AltStream. Si haces streaming en Twitch, lee <a href=\"sage-setup.html\" class=\"default-link-style\">Configurar el panel</a>. Si haces streaming en las dos plataformas, lee las dos páginas. Cada plataforma tiene sus propios ajustes de canal.",
+    "approvalTitle": "Antes de empezar",
+    "approval": "WildcatSage es solo por invitación en AltStream, igual que en Twitch. WildcatSage debe aprobar tu canal antes de que puedas iniciar sesión. Si el panel dice que tu canal no está aprobado, <a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">solicita acceso mediante el formulario de contacto</a>.",
+    "setupTitle": "Configurar el bot",
+    "steps": {
+      "create": "En AltStream, ve a <strong>Settings</strong> y luego selecciona <strong>Channel Bots</strong>. Busca la sección <strong>Channel Bot Tokens &amp; API Access</strong>.",
+      "name": "En el cuadro <strong>Bot Name</strong>, escribe <span class=\"inline-code\">WildcatBot</span>. Selecciona <strong>Generate Bot Token</strong>.",
+      "owner": "Crea el token con la cuenta que es dueña del canal. El panel rechaza un token de otra cuenta, por ejemplo de una cuenta de moderador.",
+      "copy": "Copia el token completo. El token empieza por <span class=\"inline-code\">as_bot_</span>.",
+      "open": "Ve al <a href=\"https://bot.wildcat.chat/\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">Panel de WildcatSage</a>.",
+      "choose": "Selecciona <strong>Iniciar sesión con AltStream</strong>.",
+      "paste": "Pega el token en el cuadro <strong>Token de bot de AltStream</strong>. Selecciona <strong>Iniciar sesión</strong>.",
+      "add": "Selecciona <strong>Añadir bot a mi canal</strong>."
+    },
+    "setupNote": "El bot escribe en tu chat con el nombre que escribes en el cuadro <strong>Bot Name</strong>, con una insignia BOT. Si ninguna otra persona en AltStream usa un nombre como propio, puedes usar ese nombre para el bot. No hay una cuenta de bot aparte. No invitas al bot y no lo haces moderador.",
+    "sameToken": "Crea un token aparte para cada producto, con un nombre distinto. Pon al token de WildcatTTS el nombre <span class=\"inline-code\">WildcatTTS</span>. Así cada bot aparece en el chat con su propio nombre. Consulta <a href=\"tts-altstream.html\" class=\"default-link-style\">WildcatTTS en AltStream</a>.",
+    "securityTitle": "Mantén el token en privado",
+    "security": "Quien tenga tu token de bot puede abrir tu panel. Mantén el token en privado. Para terminar el acceso, sigue estos pasos:",
+    "revoke": {
+      "delete": "En AltStream, ve a <strong>Settings</strong> y luego selecciona <strong>Channel Bots</strong>. Junto al token, en <strong>Active Channel Bot Tokens</strong>, selecciona <strong>Revoke</strong>.",
+      "create": "Genera un token nuevo.",
+      "signIn": "Vuelve a iniciar sesión en el panel con el token nuevo."
+    },
+    "securityResult": "El bot no puede escribir en tu chat con un token revocado. El panel cierra tu sesión y pide un token nuevo. Si el bot está activado, usa el token nuevo después de que inicies sesión.",
+    "importTitle": "Importar desde Twitch",
+    "importIntro": "Si también usas WildcatSage en Twitch, puedes copiar esa configuración a tu canal de AltStream. Solo puedes hacerlo una vez.",
+    "importSteps": {
+      "signIn": "Inicia sesión en el panel con tu token de AltStream.",
+      "select": "En la tarjeta <strong>Importar desde Twitch</strong>, selecciona <strong>Importar desde Twitch</strong>.",
+      "confirm": "En el cuadro de diálogo que se abre, selecciona <strong>Aceptar</strong>.",
+      "twitch": "Inicia sesión con Twitch. El panel solo le pregunta a Twitch quién eres y no guarda el inicio de sesión.",
+      "result": "Lee el resultado. El panel indica cuántos elementos copió y cuántos omitió."
+    },
+    "importCopied": "La importación copia estos elementos:",
+    "importCopy": {
+      "custom": "Comandos personalizados",
+      "builtin": "Los ajustes de activado y desactivado de los comandos integrados",
+      "timers": "Mensajes programados",
+      "autochat": "Ajustes de Auto-Chat y ajustes de eventos del stream",
+      "language": "Idioma del bot",
+      "deslop": "El ajuste De-Slop",
+      "personality": "Personalidad del bot",
+      "games": "Ajustes de los juegos de chat y de los juegos programados",
+      "quotes": "Citas",
+      "checkin": "El texto de respuesta y los ajustes de IA del Check-In diario"
+    },
+    "importNotCopied": "La importación no copia estos elementos:",
+    "importSkip": {
+      "memory": "La memoria del canal. Las memorias nombran a espectadores, y cada espectador tiene un ID distinto en cada plataforma.",
+      "viewers": "Datos de espectadores, como puntuaciones de juegos, ajustes de traducción y contadores de check-in",
+      "reward": "La recompensa de Twitch del Check-In diario. El check-in empieza desactivado. Elige primero una recompensa de AltStream."
+    },
+    "importExisting": "La importación nunca reemplaza nada. Si tu canal de AltStream ya tiene un grupo de ajustes, la importación omite el grupo entero. Importa antes de cambiar ajustes en tu canal de AltStream. El panel no cambia tu canal de Twitch. Después de la importación, el botón se desactiva.",
+    "checkinTitle": "Recompensa del Check-In diario",
+    "checkinIntro": "WildcatSage no puede crear recompensas en AltStream. Creas la recompensa en AltStream y luego la eliges en el panel.",
+    "checkinSteps": {
+      "create": "En AltStream, ve a <strong>Settings</strong> y luego selecciona <strong>Channel Points</strong>. Crea la recompensa que los espectadores canjean para hacer check-in.",
+      "card": "En el panel, ve a la tarjeta <strong>Check-In diario</strong>.",
+      "refresh": "Selecciona <strong>Actualizar lista</strong>.",
+      "choose": "En la lista <strong>Recompensa de AltStream</strong>, elige tu recompensa.",
+      "save": "Activa el check-in. Selecciona <strong>Guardar</strong>."
+    },
+    "checkinResult": "Cuando un espectador canjea la recompensa, el bot registra el check-in, responde en el chat y marca el canje como completado. Si el bot no puede registrar el check-in, devuelve los puntos al espectador. El título y el coste de la recompensa pertenecen a AltStream. Para el texto de respuesta y las variables, consulta <a href=\"sage-checkin.html\" class=\"default-link-style\">Registro diario</a>.",
+    "eventsTitle": "Eventos del stream",
+    "eventsIntro": "WildcatSage puede escribir un mensaje en el chat para estos eventos de AltStream:",
+    "events": {
+      "tips": "Propinas de Ko-fi",
+      "members": "Membresías (suscripciones)",
+      "shop": "Pedidos de la tienda",
+      "raids": "Raids entrantes"
+    },
+    "eventsSwitches": "En la tarjeta <strong>Eventos del stream</strong>, el interruptor <strong>Suscripciones, propinas y compras</strong> controla los mensajes de propinas, membresías y pedidos de la tienda. El interruptor <strong>Raids</strong> controla los mensajes de raids.",
+    "eventsShoutout": "La opción de shoutout del comando <span class=\"inline-code\">!so</span> controla la tarjeta de shoutout de AltStream. El shoutout de raid usa la misma tarjeta. La opción <strong>Dar shoutout a raiders</strong> está desactivada por defecto.",
+    "eventsNone": "AltStream no tiene eventos de seguidores ni eventos de suscripciones de regalo. El panel no muestra el interruptor <strong>Nuevos seguidores</strong> ni la tarjeta <strong>Notificaciones de anuncios</strong>.",
+    "viewersTitle": "Espectadores",
+    "viewers": "Los datos de espectadores están separados en cada plataforma. Dos personas con el mismo nombre en plataformas distintas son personas distintas para el bot. Las memorias, las puntuaciones de juegos, los ajustes de traducción y los contadores de check-in no se trasladan.",
+    "pronouns": "El bot lee los pronombres del perfil de AltStream de cada persona.",
+    "differencesTitle": "Diferencias con Twitch",
+    "differencesIntro": "Estas funciones existen en Twitch. En AltStream funcionan de otra manera o no están disponibles.",
+    "differencesCaption": "Diferencias entre Twitch y AltStream en WildcatSage",
+    "table": {
+      "feature": "Función",
+      "twitch": "Twitch",
+      "altstream": "AltStream"
+    },
+    "diff": {
+      "signIn": {
+        "feature": "Inicio de sesión",
+        "twitch": "Iniciar sesión con Twitch",
+        "altstream": "Iniciar sesión con un token de bot"
+      },
+      "account": {
+        "feature": "Cuenta del bot",
+        "twitch": "La cuenta de WildcatSage. Si el bot no responde, hazlo moderador.",
+        "altstream": "El nombre de tu token, con una insignia BOT. Sin paso de moderador."
+      },
+      "reward": {
+        "feature": "Recompensa del Check-In diario",
+        "twitch": "El panel crea la recompensa.",
+        "altstream": "Creas la recompensa en AltStream y la eliges en el panel."
+      },
+      "events": {
+        "feature": "Mensajes de eventos del stream",
+        "twitch": "Seguidores, suscripciones, suscripciones de regalo, raids",
+        "altstream": "Propinas, membresías, pedidos de la tienda, raids"
+      },
+      "follows": {
+        "feature": "Eventos de seguidores",
+        "twitch": "Sí",
+        "altstream": "No disponible"
+      },
+      "gifts": {
+        "feature": "Suscripciones de regalo",
+        "twitch": "Sí",
+        "altstream": "No disponible"
+      },
+      "ads": {
+        "feature": "Notificaciones de anuncios",
+        "twitch": "Sí",
+        "altstream": "No disponible"
+      },
+      "followage": {
+        "feature": "<span class=\"inline-code\">!followage</span> y <span class=\"inline-code\">$(followage)</span>",
+        "twitch": "Sí",
+        "altstream": "No disponible. El bot lo dice en el chat."
+      },
+      "analyze": {
+        "feature": "<span class=\"inline-code\">!game analyze</span>",
+        "twitch": "Sí",
+        "altstream": "No disponible. El bot lo dice en el chat."
+      },
+      "shared": {
+        "feature": "Chat compartido",
+        "twitch": "Sí",
+        "altstream": "No disponible"
+      },
+      "vip": {
+        "feature": "Rol de VIP",
+        "twitch": "Sí. Un comando puede exigir el nivel VIP.",
+        "altstream": "No disponible"
+      },
+      "shoutout": {
+        "feature": "Shoutout de <span class=\"inline-code\">!so</span>",
+        "twitch": "El Twitch Shoutout",
+        "altstream": "La tarjeta de shoutout de AltStream"
+      },
+      "announcements": {
+        "feature": "Anuncios destacados del bot",
+        "twitch": "El bot usa anuncios de Twitch para algunos mensajes.",
+        "altstream": "El bot publica mensajes de chat normales."
+      },
+      "pronouns": {
+        "feature": "Pronombres",
+        "twitch": "Del servicio de pronombres para Twitch",
+        "altstream": "Del perfil de AltStream de la persona"
+      }
+    },
+    "troubleshootingTitle": "Resolución de problemas",
+    "trouble": {
+      "approvalQ": "¿El panel dice que tu canal no está aprobado?",
+      "approvalA": "WildcatSage aprueba los canales de uno en uno. <a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">Solicita acceso mediante el formulario de contacto</a>. Cuando WildcatSage apruebe tu canal, inicia sesión de nuevo.",
+      "tokenQ": "¿El panel rechaza tu token?",
+      "tokenA": "Copia el token completo. Empieza por <span class=\"inline-code\">as_bot_</span>. Crea el token con la cuenta que es dueña del canal. Si revocaste el token en AltStream, genera uno nuevo. Si el panel dice que AltStream no respondió, espera un minuto y vuelve a intentarlo.",
+      "signedOutQ": "¿El panel cierra tu sesión?",
+      "signedOutA": "AltStream ya no acepta tu token, o el panel no tiene ningún token para tu canal. Genera un token de bot nuevo en AltStream e inicia sesión de nuevo.",
+      "silentQ": "¿El bot no responde en el chat?",
+      "silentA": "Asegúrate de que el panel muestra el bot como activado. Si no es así, selecciona <strong>Añadir bot a mi canal</strong>. Si el panel dice que el bot no puede conectarse a tu chat de AltStream, espera un minuto y vuelve a intentarlo. Si revocaste el token, genera uno nuevo e inicia sesión de nuevo. Si desactivaste un comando en el panel, el bot ignora ese comando.",
+      "rewardQ": "¿La lista del Check-In diario no tiene recompensas?",
+      "rewardA": "Crea la recompensa en AltStream. Después selecciona <strong>Actualizar lista</strong> en el panel.",
+      "unsupportedQ": "¿Un comando dice que no está disponible en AltStream?",
+      "unsupportedA": "El comando necesita una función que AltStream no tiene. Consulta la tabla de diferencias de esta página.",
+      "helpQ": "¿Necesitas ayuda?",
+      "helpA": "Contacta con el desarrollador mediante el <a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">formulario de contacto</a>."
+    }
   }
 }

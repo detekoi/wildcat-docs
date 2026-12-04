@@ -576,7 +576,8 @@
       "manageRedemptions": "デイリーチェックインなどの機能のためにチャンネルポイント報酬を作成・管理します。"
     },
     "noteLabel": "注:",
-    "noteText": "WildcatSageは現在招待制です。ダッシュボードにチャンネルが表示されない場合は、<a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">お問い合わせフォームからアクセスをリクエスト</a> してください。"
+    "noteText": "WildcatSageは現在招待制です。ダッシュボードにチャンネルが表示されない場合は、<a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">お問い合わせフォームからアクセスをリクエスト</a> してください。",
+    "altstreamNote": "チャンネルがAltStreamにある場合は、Twitchではなくボットトークンでログインします。このページのTwitchの権限は適用されません。<a href=\"sage-altstream.html\" class=\"default-link-style\">AltStreamで設定する</a>を参照してください。"
   },
   "botPersonality": {
     "title": "ボットの個性",
@@ -738,7 +739,8 @@
     "requirementLabel": "要件:",
     "requirementText": "チャンネルポイント報酬を作成するには、Twitchアフィリエイトまたはパートナーの資格が必要です。",
     "aiExamplePrompt": "<strong>AIモードのプロンプト:</strong> <code>$(user) の $(checkin_count) 回目のチェックインに対する、楽しくて短いお祝いメッセージを書いてください。</code>",
-    "aiExampleOutput": "<strong>出力:</strong> <em>「WildcatGamerさん、14日連続！？絶好調ですね！このペースなら太陽よりも長生きできそうです。☀️」</em> — 応答は毎回変化します。"
+    "aiExampleOutput": "<strong>出力:</strong> <em>「WildcatGamerさん、14日連続！？絶好調ですね！このペースなら太陽よりも長生きできそうです。☀️」</em> — 応答は毎回変化します。",
+    "altstreamNote": "AltStreamでは、ダッシュボードはリワードを作成しません。リワードをAltStreamで作成し、ダッシュボードで選択します。AltStreamのページの<a href=\"sage-altstream.html#altstream-sage-checkin\" class=\"default-link-style\">デイリーチェックインのリワード</a>を参照してください。"
   },
   "botLanguage": {
     "title": "ボットの言語",
@@ -783,5 +785,184 @@
     "dashboardIntro": "ダッシュボードには独自の言語設定があります。この設定はボットの言語とは別です。",
     "dashboardPicker": "言語セレクターは、すべてのダッシュボードページの画面下部の隅にあります。選択するまで、ダッシュボードはブラウザの言語を使用します。",
     "dashboardUrl": "1つのページを別の言語で表示するには、アドレスの末尾に<span class=\"inline-code\">?lang=ja</span>を追加します。"
+  },
+  "altstreamSage": {
+    "title": "AltStreamでWildcatSageを使う",
+    "intro": "<a href=\"https://altstream.online/\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">AltStream</a>は配信プラットフォームです。WildcatSageはAltStreamのチャットで動作します。Twitchアカウントは必要ありません。",
+    "whoTitle": "このページの対象",
+    "who": "このページは、AltStreamで配信する方向けです。Twitchで配信する場合は、<a href=\"sage-setup.html\" class=\"default-link-style\">ダッシュボードを設定する</a>をお読みください。両方のプラットフォームで配信する場合は、両方のページをお読みください。プラットフォームごとに、チャンネルの設定は別々です。",
+    "approvalTitle": "始める前に",
+    "approval": "WildcatSageは、Twitchと同じくAltStreamでも招待制です。ログインする前に、WildcatSageがあなたのチャンネルを承認する必要があります。ダッシュボードにチャンネルが承認されていないと表示された場合は、<a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">お問い合わせフォームからアクセスをリクエスト</a>してください。",
+    "setupTitle": "ボットを設定する",
+    "steps": {
+      "create": "AltStreamで<strong>Settings</strong>を開き、<strong>Channel Bots</strong>を選択します。<strong>Channel Bot Tokens &amp; API Access</strong>のセクションを探します。",
+      "name": "<strong>Bot Name</strong>の欄に<span class=\"inline-code\">WildcatBot</span>と入力します。<strong>Generate Bot Token</strong>を選択します。",
+      "owner": "チャンネルの所有者のアカウントでトークンを作成します。モデレーターのアカウントなど、ほかのアカウントのトークンは、ダッシュボードが拒否します。",
+      "copy": "トークン全体をコピーします。トークンは <span class=\"inline-code\">as_bot_</span> で始まります。",
+      "open": "<a href=\"https://bot.wildcat.chat/\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">WildcatSageダッシュボード</a>を開きます。",
+      "choose": "<strong>AltStreamでログイン</strong>を選択します。",
+      "paste": "<strong>AltStreamボットトークン</strong>の欄にトークンを貼り付けます。<strong>ログイン</strong>を選択します。",
+      "add": "<strong>自分のチャンネルにボットを追加</strong>を選択します。"
+    },
+    "setupNote": "ボットは、<strong>Bot Name</strong>の欄に入力した名前で、BOTバッジ付きでチャットに書き込みます。AltStreamのほかの人が自分の名前として使っていない名前であれば、その名前をボットに使えます。別のボットアカウントはありません。ボットを招待する必要も、モデレーターにする必要もありません。",
+    "sameToken": "製品ごとに、別々の名前で別々のトークンを作成します。WildcatTTSのトークンの名前は<span class=\"inline-code\">WildcatTTS</span>にします。そうすると、それぞれのボットが、チャットで自分の名前で表示されます。<a href=\"tts-altstream.html\" class=\"default-link-style\">AltStreamでWildcatTTSを使う</a>を参照してください。",
+    "securityTitle": "トークンを非公開にする",
+    "security": "ボットトークンを持っている人は、あなたのダッシュボードを開けます。トークンは非公開にしてください。アクセスを終了するには、次の手順を行います。",
+    "revoke": {
+      "delete": "AltStreamで<strong>Settings</strong>を開き、<strong>Channel Bots</strong>を選択します。<strong>Active Channel Bot Tokens</strong>の下にあるトークンの横の<strong>Revoke</strong>を選択します。",
+      "create": "新しいトークンを生成します。",
+      "signIn": "新しいトークンで、ダッシュボードに再度ログインします。"
+    },
+    "securityResult": "取り消したトークンでは、ボットはチャットに投稿できません。ダッシュボードからログアウトされ、新しいトークンが求められます。ボットがオンの場合は、ログイン後に新しいトークンを使います。",
+    "importTitle": "Twitchからインポート",
+    "importIntro": "Twitchで WildcatSage も使っている場合は、その設定をAltStreamのチャンネルにコピーできます。コピーできるのは1回だけです。",
+    "importSteps": {
+      "signIn": "AltStreamのトークンでダッシュボードにログインします。",
+      "select": "<strong>Twitchからインポート</strong>カードで、<strong>Twitchからインポート</strong>を選択します。",
+      "confirm": "表示されるダイアログで、<strong>OK</strong>を選択します。",
+      "twitch": "Twitchでログインします。ダッシュボードがTwitchに確認するのは、あなたが誰かだけです。ログイン情報は保存しません。",
+      "result": "結果を確認します。ダッシュボードに、コピーした項目の数とスキップした項目の数が表示されます。"
+    },
+    "importCopied": "インポートでコピーされる項目は次のとおりです。",
+    "importCopy": {
+      "custom": "カスタムコマンド",
+      "builtin": "組み込みコマンドのオンとオフの設定",
+      "timers": "タイマーメッセージ",
+      "autochat": "自動チャット設定と配信イベント設定",
+      "language": "ボットの言語",
+      "deslop": "De-Slopの設定",
+      "personality": "ボットの個性",
+      "games": "チャットゲームと定期ゲームの設定",
+      "quotes": "名言",
+      "checkin": "デイリーチェックインの返信テキストとAI設定"
+    },
+    "importNotCopied": "インポートでコピーされない項目は次のとおりです。",
+    "importSkip": {
+      "memory": "チャンネルメモリ。メモリには視聴者の名前が含まれ、視聴者のIDはプラットフォームごとに異なります。",
+      "viewers": "ゲームのスコア、翻訳設定、チェックインの回数などの視聴者データ",
+      "reward": "デイリーチェックインのTwitchリワード。チェックインはオフの状態で始まります。先にAltStreamリワードを選択してください。"
+    },
+    "importExisting": "インポートで既存の内容が置き換えられることはありません。AltStreamのチャンネルにすでに設定のグループがある場合、インポートはそのグループ全体をスキップします。AltStreamのチャンネルで設定を変更する前に、インポートしてください。ダッシュボードがTwitchのチャンネルを変更することはありません。インポートが終わると、ボタンはオフになります。",
+    "checkinTitle": "デイリーチェックインのリワード",
+    "checkinIntro": "WildcatSageは、AltStreamでリワードを作成できません。リワードをAltStreamで作成してから、ダッシュボードで選択します。",
+    "checkinSteps": {
+      "create": "AltStreamで<strong>Settings</strong>を開き、<strong>Channel Points</strong>を選択します。視聴者がチェックインのために引き換えるリワードを作成します。",
+      "card": "ダッシュボードで、<strong>デイリーチェックイン</strong>カードに移動します。",
+      "refresh": "<strong>リストを更新</strong>を選択します。",
+      "choose": "<strong>AltStreamリワード</strong>のリストで、リワードを選択します。",
+      "save": "チェックインをオンにします。<strong>保存</strong>を選択します。"
+    },
+    "checkinResult": "視聴者がリワードを引き換えると、ボットはチェックインを記録し、チャットで返信し、引き換えを完了済みにします。ボットがチェックインを記録できない場合は、視聴者にポイントを返金します。リワードのタイトルとコストはAltStreamで管理されます。返信テキストと変数については、<a href=\"sage-checkin.html\" class=\"default-link-style\">デイリーチェックイン</a>を参照してください。",
+    "eventsTitle": "配信イベント",
+    "eventsIntro": "WildcatSageは、次のAltStreamイベントについて、チャットにメッセージを書き込めます。",
+    "events": {
+      "tips": "Ko-fiのチップ",
+      "members": "メンバーシップ（サブスクリプション）",
+      "shop": "ショップの注文",
+      "raids": "受け取るレイド"
+    },
+    "eventsSwitches": "<strong>配信イベント</strong>カードでは、<strong>サブスク、チップ、購入</strong>スイッチがチップ、メンバーシップ、ショップの注文のメッセージを制御します。<strong>レイド</strong>スイッチがレイドのメッセージを制御します。",
+    "eventsShoutout": "<span class=\"inline-code\">!so</span>コマンドのシャウトアウトのオプションが、AltStreamのシャウトアウトカードを制御します。レイドのシャウトアウトも同じカードを使います。<strong>レイド配信者をシャウトアウト</strong>オプションは、初期設定ではオフです。",
+    "eventsNone": "AltStreamには、フォローのイベントも、サブスクリプションのギフトのイベントもありません。ダッシュボードには、<strong>新規フォロワー</strong>スイッチも<strong>広告通知</strong>カードも表示されません。",
+    "viewersTitle": "視聴者",
+    "viewers": "視聴者のデータは、プラットフォームごとに別々です。別のプラットフォームにいる同じ名前の2人は、ボットにとっては別の人です。メモリ、ゲームのスコア、翻訳設定、チェックインの回数は引き継がれません。",
+    "pronouns": "ボットは、その人のAltStreamプロフィールから代名詞を読み取ります。",
+    "differencesTitle": "Twitchとの違い",
+    "differencesIntro": "これらの機能はTwitchで使えます。AltStreamでは、動作が異なるか、使えません。",
+    "differencesCaption": "WildcatSageにおけるTwitchとAltStreamの違い",
+    "table": {
+      "feature": "機能",
+      "twitch": "Twitch",
+      "altstream": "AltStream"
+    },
+    "diff": {
+      "signIn": {
+        "feature": "ログイン",
+        "twitch": "Twitchでログイン",
+        "altstream": "ボットトークンでログイン"
+      },
+      "account": {
+        "feature": "ボットアカウント",
+        "twitch": "WildcatSageのアカウント。ボットが応答しない場合は、モデレーターにします。",
+        "altstream": "トークンの名前で、BOTバッジ付き。モデレーターにする手順はありません。"
+      },
+      "reward": {
+        "feature": "デイリーチェックインのリワード",
+        "twitch": "ダッシュボードがリワードを作成します。",
+        "altstream": "リワードはAltStreamで作成し、ダッシュボードで選択します。"
+      },
+      "events": {
+        "feature": "配信イベントのメッセージ",
+        "twitch": "フォロワー、サブスクリプション、ギフトサブスクリプション、レイド",
+        "altstream": "チップ、メンバーシップ、ショップの注文、レイド"
+      },
+      "follows": {
+        "feature": "フォローのイベント",
+        "twitch": "あり",
+        "altstream": "利用不可"
+      },
+      "gifts": {
+        "feature": "ギフトサブスクリプション",
+        "twitch": "あり",
+        "altstream": "利用不可"
+      },
+      "ads": {
+        "feature": "広告通知",
+        "twitch": "あり",
+        "altstream": "利用不可"
+      },
+      "followage": {
+        "feature": "<span class=\"inline-code\">!followage</span>と<span class=\"inline-code\">$(followage)</span>",
+        "twitch": "あり",
+        "altstream": "利用不可。ボットがチャットでそのことを伝えます。"
+      },
+      "analyze": {
+        "feature": "<span class=\"inline-code\">!game analyze</span>",
+        "twitch": "あり",
+        "altstream": "利用不可。ボットがチャットでそのことを伝えます。"
+      },
+      "shared": {
+        "feature": "共有チャット",
+        "twitch": "あり",
+        "altstream": "利用不可"
+      },
+      "vip": {
+        "feature": "VIPロール",
+        "twitch": "あり。コマンドにVIPレベルを必要にできます。",
+        "altstream": "利用不可"
+      },
+      "shoutout": {
+        "feature": "<span class=\"inline-code\">!so</span>のシャウトアウト",
+        "twitch": "Twitchシャウトアウト",
+        "altstream": "AltStreamのシャウトアウトカード"
+      },
+      "announcements": {
+        "feature": "ボットの強調表示アナウンス",
+        "twitch": "一部のメッセージで、ボットはTwitchのアナウンスを使います。",
+        "altstream": "ボットは通常のチャットメッセージを投稿します。"
+      },
+      "pronouns": {
+        "feature": "代名詞",
+        "twitch": "Twitch用の代名詞サービスから取得",
+        "altstream": "その人のAltStreamプロフィールから取得"
+      }
+    },
+    "troubleshootingTitle": "トラブルシューティング",
+    "trouble": {
+      "approvalQ": "ダッシュボードにチャンネルが承認されていないと表示されますか？",
+      "approvalA": "WildcatSageはチャンネルを1つずつ承認します。<a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">お問い合わせフォームからアクセスをリクエスト</a>してください。WildcatSageがチャンネルを承認したら、もう一度ログインします。",
+      "tokenQ": "ダッシュボードがトークンを拒否しますか？",
+      "tokenA": "トークン全体をコピーしてください。トークンは <span class=\"inline-code\">as_bot_</span> で始まります。チャンネルの所有者のアカウントでトークンを作成してください。AltStreamでトークンを取り消した場合は、新しいトークンを生成します。AltStreamが応答しなかったとダッシュボードに表示された場合は、1分待ってからもう一度試します。",
+      "signedOutQ": "ダッシュボードからログアウトされますか？",
+      "signedOutA": "AltStreamがトークンを受け付けなくなったか、ダッシュボードにチャンネルのトークンがありません。AltStreamで新しいボットトークンを生成し、もう一度ログインします。",
+      "silentQ": "ボットがチャットで応答しませんか？",
+      "silentA": "ダッシュボードでボットがオンになっていることを確認します。オンでない場合は、<strong>自分のチャンネルにボットを追加</strong>を選択します。ボットがAltStreamのチャットに接続できないとダッシュボードに表示された場合は、1分待ってからもう一度試します。トークンを取り消した場合は、新しいトークンを生成して、もう一度ログインします。ダッシュボードでコマンドをオフにした場合、ボットはそのコマンドを無視します。",
+      "rewardQ": "デイリーチェックインのリストにリワードがありませんか？",
+      "rewardA": "AltStreamでリワードを作成します。そのあとダッシュボードで<strong>リストを更新</strong>を選択します。",
+      "unsupportedQ": "コマンドが、AltStreamでは利用できないと言いますか？",
+      "unsupportedA": "そのコマンドには、AltStreamにない機能が必要です。このページの違いの表を参照してください。",
+      "helpQ": "サポートが必要ですか？",
+      "helpA": "<a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">お問い合わせフォーム</a>から開発者に連絡してください。"
+    }
   }
 }

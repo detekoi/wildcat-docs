@@ -150,7 +150,7 @@
       },
       "offDesc": "（指示を削除します）",
       "statusDesc": "（現在の指示を表示します）",
-      "notes": "指示は、スポットライトモードに好みのメッセージを伝えるテキストです。最大 300 文字です。モデルはこれを優先基準として使用します。スパム、失礼なメッセージ、自己宣伝、個人情報をモデルに選ばせることはできません。TTS は指示を読み上げず、他のモードには影響しません。Web Dashboard でも指示を設定できます。ダッシュボードには、OBS ブラウザソースにカードを表示するスイッチがあります。TTS が選ばれたメッセージを読み上げている間、カードに視聴者とメッセージが表示されます。ダッシュボードには最新の選択結果も一覧表示されます。カードをオンにする前から開いていたブラウザソースは、再読み込みしてください。カード用にブラウザソースのサイズと位置を設定してください。<a href=\"tts-setup.html#web-dashboard-obssetup\">OBS ブラウザソースのセットアップ</a>を参照してください。"
+      "notes": "ガイダンスは、どのメッセージを取り上げたいかを Spotlight モードに伝えるテキストです。最大 300 文字まで入力できます。このテキストでは、取り上げたいメッセージの種類を増やしたり、特定の種類を除外したりできます。モデルは、性的または失礼なメッセージ、個人情報、スパムを選択しません。TTS はガイダンスを読み上げず、他のモードには影響しません。Web Dashboard でもガイダンスを設定できます。ダッシュボードには、OBS ブラウザソースに表示するカードのスイッチがあります。カードには、TTS が選ばれたメッセージを読み上げている間、視聴者とメッセージが表示されます。ダッシュボードには、直近で選ばれたメッセージの一覧も表示されます。カードをオンにする前から開いていたブラウザソースは更新してください。カード用にブラウザソースのサイズと位置を設定してください。<a href=\"tts-setup.html#web-dashboard-obssetup\">OBS ブラウザソースの設定</a>を参照してください。"
     },
     "ttsPermission": {
       "name": "!tts permission [everyone|all|subs|vip|mods]",
@@ -712,7 +712,8 @@
     "voiceDefaultsSpeedPitch": "速度とピッチにはそれぞれ5つの段階があります。ボットが音声に対して言葉で話し方を指示するため、結果はおおよそのものになります。",
     "voiceDefaultsVolume": "ボットは音声が発話した後にオーディオへ音量を適用するため、音量は正確です。",
     "voiceDefaultsLanguage": "言語は、数字などの短いか不明瞭なテキストのためのヒントです。<a href=\"tts-voices.html#language-boost\" class=\"default-link-style\">言語</a>を参照してください。",
-    "obsRefreshTip": "Gemini 音声への変更前からあるブラウザソースもそのまま動作します。ブラウザソースを1回更新すると、音声がより早く再生開始されます。"
+    "obsRefreshTip": "Gemini 音声への変更前からあるブラウザソースもそのまま動作します。ブラウザソースを1回更新すると、音声がより早く再生開始されます。",
+    "altstreamNote": "チャンネルが AltStream にある場合は、Twitch ではなくボットトークンでサインインします。<a href=\"tts-altstream.html\" class=\"default-link-style\">AltStream での設定</a>を参照してください。"
   },
   "troubleshooting": {
     "title": "トラブルシューティング",
@@ -739,7 +740,9 @@
     "qSkipped": "メッセージが1件、理由なくスキップされますか？",
     "aSkipped": "Google の音声モデルにはコンテンツフィルターがあります。コンテンツフィルターがメッセージを拒否した場合、ボットはそのメッセージをスキップし、エラーを出しません。また、ボットは禁止ワードを含むメッセージや、無視リストに登録されたユーザーからのメッセージもスキップします。",
     "qObsRefresh": "OBS ブラウザソースの更新は必要ですか？",
-    "aObsRefresh": "いいえ。Gemini 音声への変更前からあるブラウザソースもそのまま動作します。ブラウザソースを1回更新すると、音声がより早く再生開始されます。"
+    "aObsRefresh": "いいえ。Gemini 音声への変更前からあるブラウザソースもそのまま動作します。ブラウザソースを1回更新すると、音声がより早く再生開始されます。",
+    "qAltstream": "チャンネルは AltStream にありますか？",
+    "aAltstream": "AltStream では、ボットにモデレーター権限は不要です。<a href=\"tts-altstream.html#altstream-tts-troubleshooting\" class=\"default-link-style\">AltStream のトラブルシューティング</a>を参照してください。"
   },
   "pronunciation": {
     "title": "発音辞書",
@@ -823,7 +826,8 @@
     "step2": "YouTube Integration（YouTube連携）カードまでスクロールします。",
     "step3": "YouTube TTS Enabled スイッチをオンにします。",
     "step4": "YouTubeハンドル（例: @yourchannel）を入力します。",
-    "step5": "すでに配信中の場合、OBSはYouTubeチャットの読み上げを即座に開始します。"
+    "step5": "すでに配信中の場合、OBSはYouTubeチャットの読み上げを即座に開始します。",
+    "altstreamNote": "この機能は Twitch チャンネル向けです。AltStream では利用できません。<a href=\"tts-altstream.html\" class=\"default-link-style\">AltStream での設定</a>を参照してください。"
   },
   "urlReading": {
     "title": "自然なURL読み上げ",
@@ -858,6 +862,187 @@
     "followersTitle": "フォロワーのプライバシー保護",
     "followersText": "視聴者のプライバシーを守るため、Webダッシュボードで「Anonymize New Followers」をオンにします。有効にすると、ユーザー名の代わりに「新しいフォロワーが参加しました！」と通知されます。",
     "streaksTitle": "視聴ストリークと代名詞の自動判定",
-    "streaksText": "視聴者が連続視聴記録を達成した際、ボットは連続ストリーク数をアナウンスします。メッセージが添付されている場合、ボットは pronouns.alejo.io を参照して適切な代名詞で読み上げます（例: 「They said: ...」）。"
+    "streaksText": "視聴者が連続視聴記録を達成した際、ボットは連続ストリーク数をアナウンスします。メッセージが添付されている場合、ボットは pronouns.alejo.io を参照して適切な代名詞で読み上げます（例: 「They said: ...」）。",
+    "altstreamNote": "このページのチアー、フォロワー、連続視聴記録の設定は Twitch 向けです。AltStream にはチアー、フォロー、連続視聴記録はありません。AltStream では、ボットがチップ、メンバーシップ、ショップの注文、レイドをアナウンスします。AltStream ページの<a href=\"tts-altstream.html#altstream-tts-events\" class=\"default-link-style\">配信イベント</a>を参照してください。"
+  },
+  "altstreamTts": {
+    "title": "AltStream での WildcatTTS",
+    "intro": "<a href=\"https://altstream.online/\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">AltStream</a> は配信プラットフォームです。WildcatTTS は AltStream のチャットを読み上げます。Twitch アカウントは不要です。",
+    "whoTitle": "対象者",
+    "who": "このページは AltStream の配信者向けです。Twitch で配信している場合は、<a href=\"tts-setup.html\" class=\"default-link-style\">ダッシュボードと OBS の設定</a>をお読みください。両方のプラットフォームで配信している場合は、両方のページをお読みください。プラットフォームごとに独自のチャンネル設定があります。",
+    "approvalTitle": "始める前に",
+    "approval": "AltStream でも Twitch と同様に、WildcatTTS は招待制です。サインインする前に、WildcatTTS によるチャンネルの承認が必要です。チャンネルが未承認であるとダッシュボードに表示される場合は、<a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">お問い合わせフォームから利用を申請</a>してください。",
+    "setupTitle": "ボットの設定",
+    "steps": {
+      "create": "AltStreamで<strong>Settings</strong>を開き、<strong>Channel Bots</strong>を選択します。<strong>Channel Bot Tokens &amp; API Access</strong>セクションを探します。",
+      "name": "<strong>Bot Name</strong>ボックスに<span class=\"inline-code\">WildcatTTS</span>と入力します。<strong>Generate Bot Token</strong>を選択します。",
+      "owner": "チャンネルを所有するアカウントでトークンを作成してください。モデレーターアカウントなど、別のアカウントのトークンはダッシュボードで拒否されます。",
+      "copy": "トークン全体をコピーします。トークンは <span class=\"inline-code\">as_bot_</span> で始まります。",
+      "open": "<a href=\"https://tts.wildcat.chat/\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">WildcatTTS ダッシュボード</a>を開きます。",
+      "paste": "<strong>AltStreamチャンネルを運営しています</strong>ボックス内の、<strong>AltStreamボットトークン</strong>欄にトークンを貼り付けます。",
+      "signIn": "<strong>AltStreamでサインイン</strong>を選択します。",
+      "activate": "ダッシュボードで <strong>TTSサービスを有効化</strong>を選択します。",
+      "obs": "ダッシュボードからブラウザソースの URL をコピーします。Twitch の場合と同じ方法で OBS に追加します。<a href=\"tts-setup.html#web-dashboard-obssetup\" class=\"default-link-style\">OBS ブラウザソースの設定</a>を参照してください。"
+    },
+    "setupNote": "ボットは<strong>Bot Name</strong>ボックスに入力した名前とBOTバッジ付きでチャットに書き込みます。AltStream上の他の配信者が自分の名前として使用していない名前であれば、ボット名として使用できます。別のボットアカウントはありません。ボットを招待したり、モデレーターにしたりしません。",
+    "sameToken": "製品ごとに別の名前で個別のトークンを作成します。WildcatSageのトークンには<span class=\"inline-code\">WildcatBot</span>という名前を付けます。これにより、各ボットがチャットで独自の名前で表示されます。<a href=\"sage-altstream.html\" class=\"default-link-style\">AltStreamでWildcatSageを使う</a>を参照してください。",
+    "securityTitle": "トークンを非公開に保つ",
+    "security": "ボットトークンを持つ人は誰でもあなたのダッシュボードを開けます。トークンは非公開にしてください。アクセスを停止するには、次の手順を実行します：",
+    "revoke": {
+      "delete": "AltStreamで<strong>Settings</strong>を開き、<strong>Channel Bots</strong>を選択します。<strong>Active Channel Bot Tokens</strong>の下にあるトークンの横で、<strong>Revoke</strong>を選択します。",
+      "create": "新しいトークンを生成します。",
+      "signIn": "新しいトークンでダッシュボードにもう一度サインインします。"
+    },
+    "securityResult": "取り消されたトークンでは、ボットはチャットに投稿できません。ダッシュボードには、AltStream接続の有効期限が切れたか取り消されたというメッセージが表示され、再度サインインするよう求められます。ボットがオンの場合、サインイン後に新しいトークンを使用します。",
+    "importTitle": "Twitch からインポート",
+    "importIntro": "Twitch でも WildcatTTS を使用している場合は、その設定を AltStream チャンネルにコピーできます。",
+    "importSteps": {
+      "signIn": "AltStream トークンでダッシュボードにサインインします。",
+      "select": "<strong>Twitchからインポート</strong>カードで、<strong>自分のTwitchチャンネルからインポート</strong>を選択します。",
+      "confirm": "開いたダイアログボックスで <strong>OK</strong> を選択します。",
+      "replace": "ダッシュボードが再度確認を求めた場合は、インポートによって置き換えられる設定の数を確認します。その後、<strong>OK</strong> または <strong>キャンセル</strong>を選択します。",
+      "twitch": "Twitch でサインインします。ダッシュボードは Twitch に対してあなたの本人確認のみを行い、サインイン情報は保持しません。",
+      "result": "結果を確認します。インポートされた設定の数がダッシュボードに表示されます。"
+    },
+    "importCopied": "インポートでは次の設定がコピーされます：",
+    "importCopy": {
+      "voice": "デフォルトの音声、スタイル、ピッチ、速度、言語、音声の音量",
+      "mode": "TTS のオン/オフ、TTS モード、TTS 権限",
+      "reading": "「イベントをアナウンス」「チャットコマンドを読み上げる」「URL全体を読み上げる」、サウンドタグ、エモートの説明などの読み上げオプション",
+      "viewers": "視聴者設定スイッチと「ボットがチャットで応答」スイッチ",
+      "spotlight": "スポットライト設定",
+      "words": "禁止ワード、発音、不適切表現フィルター"
+    },
+    "importNotCopied": "インポートでは、次の項目はコピーされません:",
+    "importSkip": {
+      "obs": "OBSのブラウザソースURL",
+      "lists": "無視リストとミュートされたリワード",
+      "reward": "Channel Pointsリワードと視聴者の設定",
+      "twitchOnly": "チアー、連続視聴、フォロワー、YouTubeなど、AltStreamにない機能の設定",
+      "values": "「Cheerとリワードのみ」や「VIPのみ」など、AltStreamがサポートしていないモードまたは権限"
+    },
+    "importReplace": "インポートを実行すると、AltStreamチャンネルにすでにある設定が置き換えられます。置き換える前に、ダッシュボードで確認が求められます。ダッシュボードがTwitchチャンネルを変更することはありません。TwitchチャンネルにTTS設定がない場合、ダッシュボードはその旨を表示し、何もコピーしません。",
+    "rewardTitle": "TTSリワード",
+    "rewardIntro": "WildcatTTSはAltStream上でリワードを作成または変更できません。AltStreamでリワードを作成してから、ダッシュボードで選択します。",
+    "rewardSteps": {
+      "create": "AltStreamで<strong>Settings</strong>を開き、<strong>Channel Points</strong>を選択します。リワードを作成し、<strong>Requires Text</strong>をオンにします。ボットが視聴者のテキストを読み上げます。",
+      "card": "ダッシュボードで、<strong>Channel Points → TTS</strong>カードに移動します。",
+      "refresh": "<strong>リストを更新</strong>を選択します。",
+      "choose": "<strong>TTSリワード</strong>リストで、対象のリワードを選択します。",
+      "save": "<strong>保存</strong>を選択します。"
+    },
+    "rewardResult": "視聴者がリワードを引き換えると、ボットはメッセージを読み上げ、引き換えを完了済みにします。ボットがメッセージを読み上げられない場合、ポイントは返金されます。たとえば、空のメッセージや禁止ワードを含むメッセージは読み上げられません。",
+    "rewardStop": "リワードの読み上げを停止するには、<strong>このリワードの使用を停止</strong>を選択します。リワードはAltStreamに残ります。",
+    "eventsTitle": "配信イベント",
+    "eventsIntro": "WildcatTTSは次のAltStreamイベントをアナウンスできます:",
+    "events": {
+      "tips": "チップ",
+      "members": "メンバーシップ (サブスクリプション)",
+      "shop": "ショップの注文",
+      "raids": "レイドの受信",
+      "rewards": "リワードの引き換え"
+    },
+    "eventsSwitches": "<strong>イベントをアナウンス</strong>スイッチは最初の4つのイベントを制御します。<strong>リワード引き換えをアナウンス</strong>スイッチはリワードの引き換えを制御します。",
+    "eventsMessage": "チップまたはメンバーシップにメッセージがある場合、ボットはアナウンスの後にメッセージを読み上げます。禁止ワードを含むメッセージはスキップされます。",
+    "viewersTitle": "視聴者",
+    "viewers": "視聴者データはプラットフォームごとに独立しています。Twitch視聴者の音声設定はAltStreamには引き継がれません。視聴者の音声、オプトアウト、無視リストはAltStreamアカウントで機能します。",
+    "viewerSettings": "AltStreamの視聴者は<span class=\"inline-code\">!tts</span>チャットコマンドで音声を変更します。現在、視聴者設定用のWebページはTwitch視聴者専用です。",
+    "pronouns": "イベントに付随するメッセージを読み上げる際、ボットは視聴者のAltStreamプロフィールにある代名詞を使用します。",
+    "botsTitle": "他のボットからのメッセージ",
+    "bots": "デフォルトでは、WildcatTTSはAltStream上のボットからのメッセージを読み上げません。これにはWildcatSageも含まれます。他のボットのメッセージを読み上げるには、ダッシュボードで<strong>ボットのメッセージを読み上げる</strong>をオンにします。WildcatTTSは自身のメッセージを決して読み上げません。",
+    "differencesTitle": "Twitchとの違い",
+    "differencesIntro": "これらの機能はTwitchでは動作します。AltStreamでは異なる方法で動作するか、利用できません。",
+    "differencesCaption": "WildcatTTSにおけるTwitchとAltStreamの違い",
+    "table": {
+      "feature": "機能",
+      "twitch": "Twitch",
+      "altstream": "AltStream"
+    },
+    "diff": {
+      "signIn": {
+        "feature": "サインイン",
+        "twitch": "Twitchでサインイン",
+        "altstream": "ボットトークンでサインイン"
+      },
+      "account": {
+        "feature": "ボットアカウント",
+        "twitch": "WildcatTTSアカウント。ボットが応答しない場合は、モデレーターに設定してください。",
+        "altstream": "トークンの名前（BOTバッジ付き）。モデレーター設定は不要です。"
+      },
+      "cheers": {
+        "feature": "Cheerとビッツ（「Cheerとリワードのみ」モードを含む）",
+        "twitch": "利用可能",
+        "altstream": "利用不可。ボットは代わりにチップを通知します。"
+      },
+      "follows": {
+        "feature": "フォローイベントと「新規フォロワーを匿名化」",
+        "twitch": "利用可能",
+        "altstream": "利用不可"
+      },
+      "vip": {
+        "feature": "VIPロールとVIPのみの権限",
+        "twitch": "利用可能",
+        "altstream": "利用不可"
+      },
+      "streaks": {
+        "feature": "連続視聴",
+        "twitch": "利用可能",
+        "altstream": "利用不可"
+      },
+      "gifts": {
+        "feature": "ギフトサブスクリプション",
+        "twitch": "利用可能",
+        "altstream": "利用不可"
+      },
+      "events": {
+        "feature": "ボットが通知するイベント",
+        "twitch": "チアー、フォロワー、サブスクリプション、ギフトサブスクリプション、連続視聴、レイド、リワード引き換え",
+        "altstream": "チップ、メンバーシップ、ショップ注文、レイド、リワード引き換え"
+      },
+      "youtube": {
+        "feature": "2つ目のチャットとしてのYouTubeチャット",
+        "twitch": "利用可能",
+        "altstream": "利用不可"
+      },
+      "reward": {
+        "feature": "TTSリワード",
+        "twitch": "ダッシュボードでリワードを作成し、タイトル、コスト、上限を設定します。",
+        "altstream": "AltStreamでリワードを作成し、ダッシュボードで選択します。"
+      },
+      "viewerPage": {
+        "feature": "視聴者設定用のWebページ",
+        "twitch": "利用可能",
+        "altstream": "現在は利用できません。視聴者は <span class=\"inline-code\">!tts</span> コマンドを使用します。"
+      },
+      "emote": {
+        "feature": "<span class=\"inline-code\">!tts emote</span>",
+        "twitch": "利用可能",
+        "altstream": "利用不可。ボットがチャットでその旨を伝えます。"
+      },
+      "bots": {
+        "feature": "「ボットのメッセージを読み上げる」スイッチ",
+        "twitch": "ダッシュボードにはありません",
+        "altstream": "ダッシュボードにあります。デフォルトではオフです。"
+      }
+    },
+    "troubleshootingTitle": "トラブルシューティング",
+    "trouble": {
+      "approvalQ": "ダッシュボードにチャンネルが承認されていないと表示されますか？",
+      "approvalA": "WildcatTTSはチャンネルを1つずつ承認します。<a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">お問い合わせフォームからアクセスをリクエストしてください</a>。WildcatTTSがチャンネルを承認したら、再度サインインしてください。",
+      "tokenQ": "ダッシュボードでトークンが拒否されますか？",
+      "tokenA": "トークン全体をコピーします。トークンは<span class=\"inline-code\">as_bot_</span>で始まります。チャンネルを所有するアカウントでトークンを作成します。AltStreamでトークンを取り消した場合は、新しいトークンを生成します。AltStreamが応答しなかった、または試行回数が多すぎるとダッシュボードに表示される場合は、1分待ってからやり直してください。",
+      "expiredQ": "ダッシュボードにAltStreamの接続の有効期限が切れた、または取り消されたと表示されますか？",
+      "expiredA": "AltStreamがトークンを受け付けなくなりました。AltStreamで新しいボットトークンを生成します。次に、<strong>再度サインイン</strong>を選択し、新しいトークンを使用します。",
+      "silentQ": "ボットが話さない、または応答しませんか？",
+      "silentA": "ダッシュボードでTTSサービスが有効になっていることを確認してください。有効になっていない場合は、<strong>TTSサービスを有効化</strong> を選択してください。ボットがAltStreamチャットに接続できないとダッシュボードに表示される場合は、少し待ってからやり直してください。その後、<a href=\"tts-troubleshooting.html\" class=\"default-link-style\">トラブルシューティング</a>の手順に従ってください。",
+      "otherBotQ": "TTSがWildcatSageや他のボットを読み上げますか？",
+      "otherBotA": "ダッシュボードで <strong>ボットのメッセージを読み上げる</strong> をオフにしてください。このスイッチはデフォルトでオフです。",
+      "refundQ": "視聴者にTTSリワードが返金されましたか？",
+      "refundA": "ボットがメッセージを読み上げられない場合、ポイントが返金されます。メッセージが空、長すぎる、または禁止ワードやブロックされたリンクが含まれている可能性があります。また、視聴者がチャンネルでミュートされている場合もあります。",
+      "rewardQ": "TTSリワード一覧にリワードがありませんか？",
+      "rewardA": "AltStreamでリワードを作成してください。次にダッシュボードで <strong>リストを更新</strong> を選択してください。",
+      "helpQ": "ヘルプが必要ですか？",
+      "helpA": "<a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">お問い合わせフォーム</a>から開発者に連絡してください。"
+    }
   }
 }

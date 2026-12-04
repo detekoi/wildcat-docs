@@ -712,7 +712,8 @@
     "voiceDefaultsSpeedPitch": "Speed and pitch have five steps each. The result is approximate, because the bot tells the voice in words how to speak.",
     "voiceDefaultsVolume": "The volume is exact, because the bot applies it to the audio after the voice speaks.",
     "voiceDefaultsLanguage": "The language is a hint for short or unclear text, such as a number. See <a href=\"tts-voices.html#language-boost\" class=\"default-link-style\">Language</a>.",
-    "obsRefreshTip": "A browser source from before the change to the Gemini voices continues to work. If you refresh the browser source one time, the audio starts sooner."
+    "obsRefreshTip": "A browser source from before the change to the Gemini voices continues to work. If you refresh the browser source one time, the audio starts sooner.",
+    "altstreamNote": "If your channel is on AltStream, you sign in with a bot token and not with Twitch. See <a href=\"tts-altstream.html\" class=\"default-link-style\">Set up on AltStream</a>."
   },
   "troubleshooting": {
     "title": "Troubleshooting",
@@ -739,7 +740,9 @@
     "qSkipped": "One message skipped without a reason?",
     "aSkipped": "The speech model from Google has a content filter. If the content filter refuses a message, the bot skips that message and gives no error. The bot also skips a message that contains a banned word, and messages from ignored users.",
     "qObsRefresh": "Is a refresh of the OBS browser source necessary?",
-    "aObsRefresh": "No. A browser source from before the change to the Gemini voices continues to work. If you refresh the browser source one time, the audio starts sooner."
+    "aObsRefresh": "No. A browser source from before the change to the Gemini voices continues to work. If you refresh the browser source one time, the audio starts sooner.",
+    "qAltstream": "Is your channel on AltStream?",
+    "aAltstream": "On AltStream, the bot needs no moderator role. See <a href=\"tts-altstream.html#altstream-tts-troubleshooting\" class=\"default-link-style\">Troubleshooting on AltStream</a>."
   },
   "pronunciation": {
     "title": "Pronunciation Dictionary",
@@ -823,7 +826,8 @@
     "step2": "Scroll to the YouTube Integration card.",
     "step3": "Turn on the YouTube TTS Enabled switch.",
     "step4": "Enter your YouTube handle (for example, @yourchannel).",
-    "step5": "If your stream is already live, OBS begins speaking your YouTube chat messages immediately."
+    "step5": "If your stream is already live, OBS begins speaking your YouTube chat messages immediately.",
+    "altstreamNote": "This feature is for Twitch channels. It is not available on AltStream. See <a href=\"tts-altstream.html\" class=\"default-link-style\">Set up on AltStream</a>."
   },
   "urlReading": {
     "title": "Speech-Friendly URL Reading",
@@ -858,6 +862,187 @@
     "followersTitle": "Follower Privacy & Anonymization",
     "followersText": "To protect viewer privacy, turn on the Anonymize New Followers switch in the Web Dashboard. When active, TTS announces \"Someone new just followed!\" instead of speaking the viewer's username.",
     "streaksTitle": "Watch Streaks & Pronoun Resolution",
-    "streaksText": "When a viewer hits a watch streak milestone, the bot announces the streak count. If the viewer attached a message, the bot checks pronouns.alejo.io to speak their pronouns (for example, \"They said: ...\")."
+    "streaksText": "When a viewer hits a watch streak milestone, the bot announces the streak count. If the viewer attached a message, the bot checks pronouns.alejo.io to speak their pronouns (for example, \"They said: ...\").",
+    "altstreamNote": "The cheer, follower, and watch streak controls on this page are for Twitch. AltStream has no cheers, follows, or watch streaks. On AltStream, the bot announces tips, memberships, shop orders, and raids. See <a href=\"tts-altstream.html#altstream-tts-events\" class=\"default-link-style\">Stream Events</a> on the AltStream page."
+  },
+  "altstreamTts": {
+    "title": "WildcatTTS on AltStream",
+    "intro": "<a href=\"https://altstream.online/\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">AltStream</a> is a streaming platform. WildcatTTS reads AltStream chat aloud. You do not need a Twitch account.",
+    "whoTitle": "Who This Is For",
+    "who": "This page is for streamers on AltStream. If you stream on Twitch, read <a href=\"tts-setup.html\" class=\"default-link-style\">Set up the dashboard &amp; OBS</a>. If you stream on both platforms, read both pages. Each platform has its own channel settings.",
+    "approvalTitle": "Before You Start",
+    "approval": "WildcatTTS is invite-only on AltStream, as on Twitch. WildcatTTS must approve your channel before you can sign in. If the dashboard says that your channel is not authorized, <a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">request access through the contact form</a>.",
+    "setupTitle": "Set Up the Bot",
+    "steps": {
+      "create": "In AltStream, go to <strong>Settings</strong>, and then select <strong>Channel Bots</strong>. Find the section <strong>Channel Bot Tokens &amp; API Access</strong>.",
+      "name": "In the <strong>Bot Name</strong> box, type <span class=\"inline-code\">WildcatTTS</span>. Select <strong>Generate Bot Token</strong>.",
+      "owner": "Create the token with the account that owns the channel. The dashboard refuses a token from another account, for example a moderator account.",
+      "copy": "Copy the whole token. The token starts with <span class=\"inline-code\">as_bot_</span>.",
+      "open": "Go to the <a href=\"https://tts.wildcat.chat/\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">WildcatTTS dashboard</a>.",
+      "paste": "In the <strong>I run an AltStream channel</strong> box, paste the token in the <strong>AltStream bot token</strong> field.",
+      "signIn": "Select <strong>Sign in with AltStream</strong>.",
+      "activate": "In the dashboard, select <strong>Activate TTS service</strong>.",
+      "obs": "Copy the browser source URL from the dashboard. Add it to OBS in the same way as for Twitch. See <a href=\"tts-setup.html#web-dashboard-obssetup\" class=\"default-link-style\">OBS Browser Source Setup</a>."
+    },
+    "setupNote": "The bot writes in your chat under the name that you type in the <strong>Bot Name</strong> box, with a BOT badge. If no other streamer on AltStream uses a name as their own name, you can use that name for the bot. There is no separate bot account. You do not invite the bot and you do not make it a moderator.",
+    "sameToken": "Create a separate token for each product, with a different name. Name the token for WildcatSage <span class=\"inline-code\">WildcatBot</span>. Each bot then shows under its own name in chat. See <a href=\"sage-altstream.html\" class=\"default-link-style\">WildcatSage on AltStream</a>.",
+    "securityTitle": "Keep the Token Private",
+    "security": "Anyone who has your bot token can open your dashboard. Keep the token private. To end access, follow these steps:",
+    "revoke": {
+      "delete": "In AltStream, go to <strong>Settings</strong>, and then select <strong>Channel Bots</strong>. Next to the token under <strong>Active Channel Bot Tokens</strong>, select <strong>Revoke</strong>.",
+      "create": "Generate a new token.",
+      "signIn": "Sign in to the dashboard again with the new token."
+    },
+    "securityResult": "The bot cannot post in your chat with a revoked token. The dashboard shows a message that your AltStream connection expired or was revoked, and it asks you to sign in again. If the bot is on, it uses the new token after you sign in.",
+    "importTitle": "Import From Twitch",
+    "importIntro": "If you also use WildcatTTS on Twitch, you can copy that setup to your AltStream channel.",
+    "importSteps": {
+      "signIn": "Sign in to the dashboard with your AltStream token.",
+      "select": "In the <strong>Import from Twitch</strong> card, select <strong>Import from my Twitch channel</strong>.",
+      "confirm": "In the dialog box that opens, select <strong>OK</strong>.",
+      "replace": "If the dashboard asks again, read how many settings the import replaces. Then select <strong>OK</strong> or <strong>Cancel</strong>.",
+      "twitch": "Sign in with Twitch. The dashboard asks Twitch only who you are, and it does not keep the sign-in.",
+      "result": "Read the result. The dashboard tells you how many settings it imported."
+    },
+    "importCopied": "The import copies these settings:",
+    "importCopy": {
+      "voice": "The default voice, style, pitch, speed, language, and voice volumes",
+      "mode": "TTS on or off, the TTS mode, and the TTS permission",
+      "reading": "The reading options, such as Announce Events, Read Chat Commands, Read Full URLs, sound tags, and emote descriptions",
+      "viewers": "The viewer preferences switch and the Bot Responds in Chat switch",
+      "spotlight": "The Spotlight settings",
+      "words": "Banned words, pronunciations, and the profanity filter"
+    },
+    "importNotCopied": "The import does not copy these items:",
+    "importSkip": {
+      "obs": "The browser source URL of OBS",
+      "lists": "The ignore list and the muted rewards",
+      "reward": "The Channel Points reward and the settings of viewers",
+      "twitchOnly": "Settings for features that AltStream does not have, such as cheers, watch streaks, followers, and YouTube",
+      "values": "A mode or a permission that AltStream does not support, such as Cheers and Rewards Only or VIPs Only"
+    },
+    "importReplace": "The import replaces the settings that your AltStream channel already has. Before it does, the dashboard asks you to confirm. The dashboard does not change your Twitch channel. If your Twitch channel has no TTS settings, the dashboard says so and copies nothing.",
+    "rewardTitle": "TTS Reward",
+    "rewardIntro": "WildcatTTS cannot create or change rewards on AltStream. You create the reward in AltStream, and then you choose it in the dashboard.",
+    "rewardSteps": {
+      "create": "In AltStream, go to <strong>Settings</strong>, and then select <strong>Channel Points</strong>. Create a reward and turn on <strong>Requires Text</strong>. The bot reads the text of the viewer.",
+      "card": "In the dashboard, go to the <strong>Channel Points → TTS</strong> card.",
+      "refresh": "Select <strong>Refresh list</strong>.",
+      "choose": "In the <strong>TTS reward</strong> list, choose your reward.",
+      "save": "Select <strong>Save</strong>."
+    },
+    "rewardResult": "When a viewer redeems the reward, the bot reads the message aloud and marks the redemption as fulfilled. If the bot cannot read the message, it refunds the points. For example, the bot cannot read an empty message or a message with a banned word.",
+    "rewardStop": "To stop reading a reward, select <strong>Stop using this reward</strong>. The reward stays on AltStream.",
+    "eventsTitle": "Stream Events",
+    "eventsIntro": "WildcatTTS can announce these AltStream events:",
+    "events": {
+      "tips": "Tips",
+      "members": "Memberships (subscriptions)",
+      "shop": "Shop orders",
+      "raids": "Incoming raids",
+      "rewards": "Reward redemptions"
+    },
+    "eventsSwitches": "The <strong>Announce Events</strong> switch controls the first four events. The <strong>Announce Reward Redeems</strong> switch controls reward redemptions.",
+    "eventsMessage": "If a tip or a membership has a message, the bot reads the message after the announcement. The bot skips a message that has a banned word.",
+    "viewersTitle": "Viewers",
+    "viewers": "Viewer data is separate on each platform. The voice settings of a Twitch viewer do not carry over to AltStream. Viewer voices, opt-outs, and ignore lists work with AltStream accounts.",
+    "viewerSettings": "An AltStream viewer changes the voice with <span class=\"inline-code\">!tts</span> chat commands. For now, the web page for viewer settings is for Twitch viewers only.",
+    "pronouns": "When the bot reads a message that came with an event, it uses the pronouns from the AltStream profile of the viewer.",
+    "botsTitle": "Messages From Other Bots",
+    "bots": "By default, WildcatTTS does not read messages from bots on AltStream. This includes WildcatSage. To read the messages of other bots, turn on <strong>Read Bot Messages</strong> in the dashboard. WildcatTTS never reads its own messages.",
+    "differencesTitle": "Differences From Twitch",
+    "differencesIntro": "These features work on Twitch. On AltStream, they work in a different way or they are not available.",
+    "differencesCaption": "Differences between Twitch and AltStream for WildcatTTS",
+    "table": {
+      "feature": "Feature",
+      "twitch": "Twitch",
+      "altstream": "AltStream"
+    },
+    "diff": {
+      "signIn": {
+        "feature": "Sign-in",
+        "twitch": "Sign in with Twitch",
+        "altstream": "Sign in with a bot token"
+      },
+      "account": {
+        "feature": "Bot account",
+        "twitch": "The WildcatTTS account. If the bot does not answer, make it a moderator.",
+        "altstream": "The name of your token, with a BOT badge. No moderator step."
+      },
+      "cheers": {
+        "feature": "Cheers and bits, including the Cheers and Rewards Only mode",
+        "twitch": "Yes",
+        "altstream": "Not available. The bot announces tips instead."
+      },
+      "follows": {
+        "feature": "Follow events and Anonymize New Followers",
+        "twitch": "Yes",
+        "altstream": "Not available"
+      },
+      "vip": {
+        "feature": "VIP role and the VIPs Only permission",
+        "twitch": "Yes",
+        "altstream": "Not available"
+      },
+      "streaks": {
+        "feature": "Watch streaks",
+        "twitch": "Yes",
+        "altstream": "Not available"
+      },
+      "gifts": {
+        "feature": "Gift subscriptions",
+        "twitch": "Yes",
+        "altstream": "Not available"
+      },
+      "events": {
+        "feature": "Events that the bot announces",
+        "twitch": "Cheers, followers, subscriptions, gift subscriptions, watch streaks, raids, reward redemptions",
+        "altstream": "Tips, memberships, shop orders, raids, reward redemptions"
+      },
+      "youtube": {
+        "feature": "YouTube chat as a second chat",
+        "twitch": "Yes",
+        "altstream": "Not available"
+      },
+      "reward": {
+        "feature": "TTS reward",
+        "twitch": "The dashboard creates the reward and sets its title, cost, and limits.",
+        "altstream": "You create the reward in AltStream and choose it in the dashboard."
+      },
+      "viewerPage": {
+        "feature": "Web page for viewer settings",
+        "twitch": "Yes",
+        "altstream": "Not available for now. Viewers use <span class=\"inline-code\">!tts</span> commands."
+      },
+      "emote": {
+        "feature": "<span class=\"inline-code\">!tts emote</span>",
+        "twitch": "Yes",
+        "altstream": "Not available. The bot says so in chat."
+      },
+      "bots": {
+        "feature": "Read Bot Messages switch",
+        "twitch": "Not in the dashboard",
+        "altstream": "In the dashboard. It is off by default."
+      }
+    },
+    "troubleshootingTitle": "Troubleshooting",
+    "trouble": {
+      "approvalQ": "The dashboard says that your channel is not authorized?",
+      "approvalA": "WildcatTTS approves channels one at a time. <a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">Request access through the contact form</a>. After WildcatTTS approves your channel, sign in again.",
+      "tokenQ": "The dashboard refuses your token?",
+      "tokenA": "Copy the whole token. It starts with <span class=\"inline-code\">as_bot_</span>. Create the token with the account that owns the channel. If you revoked the token in AltStream, generate a new one. If the dashboard says that AltStream did not answer or that you made too many attempts, wait one minute and try again.",
+      "expiredQ": "The dashboard says that your AltStream connection expired or was revoked?",
+      "expiredA": "AltStream no longer accepts your token. Generate a new bot token in AltStream. Then select <strong>Sign in again</strong> and use the new token.",
+      "silentQ": "The bot does not speak or does not answer?",
+      "silentA": "Make sure that the dashboard shows the TTS service as active. If it does not, select <strong>Activate TTS service</strong>. If the dashboard says that the bot cannot connect to your AltStream chat, wait a moment and try again. Then follow the steps in <a href=\"tts-troubleshooting.html\" class=\"default-link-style\">Troubleshooting</a>.",
+      "otherBotQ": "TTS reads WildcatSage or another bot aloud?",
+      "otherBotA": "Turn off <strong>Read Bot Messages</strong> in the dashboard. This switch is off by default.",
+      "refundQ": "A viewer got a refund for the TTS reward?",
+      "refundA": "When the bot cannot read the message, it refunds the points. The message can be empty, too long, or contain a banned word or a blocked link. The viewer can also be muted in your channel.",
+      "rewardQ": "The TTS reward list has no rewards?",
+      "rewardA": "Create the reward in AltStream. Then select <strong>Refresh list</strong> in the dashboard.",
+      "helpQ": "Need help?",
+      "helpA": "Contact the developer through the <a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">contact form</a>."
+    }
   }
 }

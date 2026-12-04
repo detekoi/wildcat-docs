@@ -33,6 +33,12 @@ module.exports = [
                 sections: ["web-dashboard"],
             },
             {
+                id: "sage-altstream", url: "sage-altstream.html", catalog: "botcommands",
+                title: "Set up on AltStream",
+                lede: "Use WildcatSage in an AltStream channel with a bot token. You do not need a Twitch account.",
+                sections: [],
+            },
+            {
                 id: "sage-commands", url: "sage-commands.html", catalog: "botcommands", commands: true,
                 title: "Commands",
                 lede: "Every WildcatSage chat command. Select a command to see its options. Commands marked Mod work for moderators and the broadcaster only.",
@@ -80,6 +86,12 @@ module.exports = [
                 title: "Set up the dashboard & OBS",
                 lede: "Configure WildcatTTS in the Web Dashboard, calibrate voice volume, and add the audio to OBS.",
                 sections: ["web-dashboard"],
+            },
+            {
+                id: "tts-altstream", url: "tts-altstream.html", catalog: "wildcat-tts",
+                title: "Set up on AltStream",
+                lede: "Use WildcatTTS in an AltStream channel with a bot token. You do not need a Twitch account.",
+                sections: [],
             },
             {
                 id: "tts-commands", url: "tts-commands.html", catalog: "wildcat-tts", commands: true,

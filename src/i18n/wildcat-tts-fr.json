@@ -150,7 +150,7 @@
       },
       "offDesc": "(supprime la consigne)",
       "statusDesc": "(affiche la consigne actuelle)",
-      "notes": "La consigne est un texte qui indique au mode Spotlight quels messages vous aimez. Elle contient au maximum 300 caractères. Le modèle l'utilise comme préférence. Elle ne peut pas amener le modèle à sélectionner du spam, des messages grossiers, de l'autopromotion ou des données personnelles. TTS ne lit pas la consigne à voix haute, et elle n'a aucun effet dans les autres modes. Vous pouvez aussi définir la consigne dans le Web Dashboard. Le tableau de bord dispose d'un interrupteur pour une carte dans la source navigateur OBS. La carte affiche le spectateur et le message pendant que TTS lit une sélection. Le tableau de bord liste également les dernières sélections. Actualisez toute source navigateur déjà ouverte avant d'activer la carte. Définissez la taille et la position de la source navigateur pour la carte. Voir <a href=\"tts-setup.html#web-dashboard-obssetup\">Configuration de la source navigateur OBS</a>."
+      "notes": "Les instructions sont un texte qui indique au mode Spotlight quels messages vous aimez. Ce texte contient au maximum 300 caractères. Il peut demander plus de types de messages ou en exclure certains. Le modèle ne choisit jamais de messages sexuels ou grossiers, de données personnelles ni de spam. TTS ne lit pas les instructions à voix haute et elles n'ont aucun effet dans les autres modes. Vous pouvez aussi définir les instructions dans le Web Dashboard. Le tableau de bord dispose d'un interrupteur pour afficher une carte dans la source navigateur OBS. La carte affiche la personne qui regarde et le message pendant que TTS lit un choix. Le tableau de bord liste aussi les derniers choix. Actualisez toute source navigateur déjà ouverte avant d'activer la carte. Réglez la taille et la position de la source navigateur pour la carte. Voir <a href=\"tts-setup.html#web-dashboard-obssetup\">Configuration de la source navigateur OBS</a>."
     },
     "ttsPermission": {
       "name": "!tts permission [everyone|all|subs|vip|mods]",
@@ -712,7 +712,8 @@
     "voiceDefaultsSpeedPitch": "La vitesse et la hauteur comportent cinq niveaux chacune. Le résultat est approximatif, car le bot indique à la voix par des mots comment parler.",
     "voiceDefaultsVolume": "Le volume est exact, car le bot l'applique à l'audio après que la voix a parlé.",
     "voiceDefaultsLanguage": "La langue est une indication pour les textes courts ou peu clairs, comme un nombre. Voir <a href=\"tts-voices.html#language-boost\" class=\"default-link-style\">Langue</a>.",
-    "obsRefreshTip": "Une source navigateur créée avant le passage aux voix Gemini continue de fonctionner. Si vous actualisez la source navigateur une fois, l'audio démarre plus tôt."
+    "obsRefreshTip": "Une source navigateur créée avant le passage aux voix Gemini continue de fonctionner. Si vous actualisez la source navigateur une fois, l'audio démarre plus tôt.",
+    "altstreamNote": "Si votre chaîne est sur AltStream, vous vous connectez avec un jeton de bot et non avec Twitch. Voir <a href=\"tts-altstream.html\" class=\"default-link-style\">Configurer sur AltStream</a>."
   },
   "troubleshooting": {
     "title": "Dépannage",
@@ -739,7 +740,9 @@
     "qSkipped": "Un message ignoré sans raison ?",
     "aSkipped": "Le modèle vocal de Google dispose d'un filtre de contenu. Si le filtre de contenu refuse un message, le bot ignore ce message sans afficher d'erreur. Le bot ignore également tout message contenant un mot banni, ainsi que les messages des utilisateurs ignorés.",
     "qObsRefresh": "Est-il nécessaire d'actualiser la source navigateur OBS ?",
-    "aObsRefresh": "Non. Une source navigateur créée avant le passage aux voix Gemini continue de fonctionner. Si vous actualisez la source navigateur une fois, l'audio démarre plus tôt."
+    "aObsRefresh": "Non. Une source navigateur créée avant le passage aux voix Gemini continue de fonctionner. Si vous actualisez la source navigateur une fois, l'audio démarre plus tôt.",
+    "qAltstream": "Votre chaîne est-elle sur AltStream ?",
+    "aAltstream": "Sur AltStream, le bot n'a besoin d'aucun rôle de modérateur. Voir <a href=\"tts-altstream.html#altstream-tts-troubleshooting\" class=\"default-link-style\">Dépannage sur AltStream</a>."
   },
   "pronunciation": {
     "title": "Dictionnaire de Prononciation",
@@ -823,7 +826,8 @@
     "step2": "Faites défiler jusqu'à la carte Intégration YouTube.",
     "step3": "Activez le commutateur YouTube TTS Enabled.",
     "step4": "Saisissez votre identifiant YouTube (par exemple, @votrechaine).",
-    "step5": "Si votre direct est déjà en cours, OBS commence immédiatement à lire les messages du chat YouTube."
+    "step5": "Si votre direct est déjà en cours, OBS commence immédiatement à lire les messages du chat YouTube.",
+    "altstreamNote": "Cette fonctionnalité est destinée aux chaînes Twitch. Elle n'est pas disponible sur AltStream. Voir <a href=\"tts-altstream.html\" class=\"default-link-style\">Configurer sur AltStream</a>."
   },
   "urlReading": {
     "title": "Lecture d'URLs optimisée pour la voix",
@@ -858,6 +862,187 @@
     "followersTitle": "Confidentialité et Anonymisation des Followers",
     "followersText": "Pour protéger la vie privée des spectateurs, activez le commutateur Anonymiser les nouveaux followers dans le Tableau de Bord Web. Lorsqu'il est activé, le TTS annonce \"Quelqu'un vient de s'abonner au suivi !\" au lieu de prononcer le nom d'utilisateur.",
     "streaksTitle": "Séries de Visionnage et Détection des Pronoms",
-    "streaksText": "Lorsqu'un spectateur franchit un palier de série de visionnage, le bot annonce le nombre de streams. Si le spectateur a joint un message, le bot consulte pronouns.alejo.io pour prononcer les pronoms correspondants (par exemple, \"They said: ...\")."
+    "streaksText": "Lorsqu'un spectateur franchit un palier de série de visionnage, le bot annonce le nombre de streams. Si le spectateur a joint un message, le bot consulte pronouns.alejo.io pour prononcer les pronoms correspondants (par exemple, \"They said: ...\").",
+    "altstreamNote": "Les contrôles pour les cheers, les followers et les séries de visionnage sur cette page sont destinés à Twitch. AltStream n'a ni cheers, ni follows, ni séries de visionnage. Sur AltStream, le bot annonce les dons, les adhésions, les commandes de boutique et les raids. Voir <a href=\"tts-altstream.html#altstream-tts-events\" class=\"default-link-style\">Événements de stream</a> sur la page AltStream."
+  },
+  "altstreamTts": {
+    "title": "WildcatTTS sur AltStream",
+    "intro": "<a href=\"https://altstream.online/\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">AltStream</a> est une plateforme de streaming. WildcatTTS lit le chat AltStream à voix haute. Vous n'avez pas besoin de compte Twitch.",
+    "whoTitle": "À qui s'adresse cette page",
+    "who": "Cette page s'adresse aux personnes qui streament sur AltStream. Si vous streamez sur Twitch, lisez <a href=\"tts-setup.html\" class=\"default-link-style\">Configurer le tableau de bord et OBS</a>. Si vous streamez sur les deux plateformes, lisez les deux pages. Chaque plateforme possède ses propres paramètres de chaîne.",
+    "approvalTitle": "Avant de commencer",
+    "approval": "WildcatTTS est sur invitation uniquement sur AltStream, comme sur Twitch. WildcatTTS doit approuver votre chaîne avant que vous puissiez vous connecter. Si le tableau de bord indique que votre chaîne n'est pas autorisée, <a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">demandez l'accès via le formulaire de contact</a>.",
+    "setupTitle": "Configurer le bot",
+    "steps": {
+      "create": "Dans AltStream, accédez à <strong>Settings</strong>, puis sélectionnez <strong>Channel Bots</strong>. Recherchez la section <strong>Channel Bot Tokens &amp; API Access</strong>.",
+      "name": "Dans le champ <strong>Bot Name</strong>, saisissez <span class=\"inline-code\">WildcatTTS</span>. Sélectionnez <strong>Generate Bot Token</strong>.",
+      "owner": "Créez le jeton avec le compte propriétaire de la chaîne. Le tableau de bord refuse tout jeton provenant d'un autre compte, par exemple un compte de modération.",
+      "copy": "Copiez le jeton en entier. Le jeton commence par <span class=\"inline-code\">as_bot_</span>.",
+      "open": "Allez sur le <a href=\"https://tts.wildcat.chat/\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">tableau de bord WildcatTTS</a>.",
+      "paste": "Dans l'encadré <strong>Je gère une chaîne AltStream</strong>, collez le jeton dans le champ <strong>Jeton de bot AltStream</strong>.",
+      "signIn": "Sélectionnez <strong>Se connecter avec AltStream</strong>.",
+      "activate": "Dans le tableau de bord, sélectionnez <strong>Activer le service TTS</strong>.",
+      "obs": "Copiez l'URL de la source navigateur depuis le tableau de bord. Ajoutez-la à OBS de la même manière que pour Twitch. Voir <a href=\"tts-setup.html#web-dashboard-obssetup\" class=\"default-link-style\">Configuration de la source navigateur OBS</a>."
+    },
+    "setupNote": "Le bot écrit dans votre chat sous le nom que vous saisissez dans le champ <strong>Bot Name</strong>, avec un badge BOT. Si aucune autre personne sur AltStream n'utilise un nom comme nom propre, vous pouvez utiliser ce nom pour le bot. Il n'y a pas de compte de bot distinct. Vous n'invitez pas le bot et vous ne le nommez pas modérateur.",
+    "sameToken": "Créez un jeton distinct pour chaque produit, avec un nom différent. Nommez le jeton pour WildcatSage <span class=\"inline-code\">WildcatBot</span>. Chaque bot apparaît alors sous son propre nom dans le chat. Consultez <a href=\"sage-altstream.html\" class=\"default-link-style\">WildcatSage sur AltStream</a>.",
+    "securityTitle": "Gardez le jeton confidentiel",
+    "security": "Toute personne qui possède votre jeton de bot peut ouvrir votre tableau de bord. Gardez le jeton confidentiel. Pour mettre fin à l'accès, suivez ces étapes :",
+    "revoke": {
+      "delete": "Dans AltStream, accédez à <strong>Settings</strong>, puis sélectionnez <strong>Channel Bots</strong>. À côté du jeton sous <strong>Active Channel Bot Tokens</strong>, sélectionnez <strong>Revoke</strong>.",
+      "create": "Générez un nouveau jeton.",
+      "signIn": "Reconnectez-vous au tableau de bord avec le nouveau jeton."
+    },
+    "securityResult": "Le bot ne peut pas publier dans votre chat avec un jeton révoqué. Le tableau de bord affiche un message indiquant que votre connexion AltStream a expiré ou a été révoquée, et vous demande de vous reconnecter. Si le bot est activé, il utilise le nouveau jeton après votre reconnexion.",
+    "importTitle": "Importer depuis Twitch",
+    "importIntro": "Si vous utilisez aussi WildcatTTS sur Twitch, vous pouvez copier cette configuration sur votre chaîne AltStream.",
+    "importSteps": {
+      "signIn": "Connectez-vous au tableau de bord avec votre jeton AltStream.",
+      "select": "Dans la carte <strong>Importer depuis Twitch</strong>, sélectionnez <strong>Importer depuis ma chaîne Twitch</strong>.",
+      "confirm": "Dans la boîte de dialogue qui s'ouvre, sélectionnez <strong>OK</strong>.",
+      "replace": "Si le tableau de bord vous le demande à nouveau, lisez combien de paramètres l'importation remplace. Sélectionnez ensuite <strong>OK</strong> ou <strong>Annuler</strong>.",
+      "twitch": "Connectez-vous avec Twitch. Le tableau de bord demande uniquement à Twitch qui vous êtes et ne conserve pas la connexion.",
+      "result": "Lisez le résultat. Le tableau de bord vous indique combien de paramètres ont été importés."
+    },
+    "importCopied": "L'importation copie ces paramètres :",
+    "importCopy": {
+      "voice": "La voix par défaut, le style, la hauteur, la vitesse, la langue et les volumes de voix",
+      "mode": "TTS activé ou désactivé, le mode TTS et l'autorisation TTS",
+      "reading": "Les options de lecture, telles que Annoncer les événements, Lire les commandes du chat, Lire les URL complètes, les balises sonores et les descriptions d'emotes",
+      "viewers": "L'interrupteur des préférences des spectateurs et l'interrupteur Le bot répond dans le chat",
+      "spotlight": "Les paramètres de Mise en avant",
+      "words": "Les mots interdits, les prononciations et le filtre de grossièretés"
+    },
+    "importNotCopied": "L'importation ne copie pas ces éléments :",
+    "importSkip": {
+      "obs": "L'URL de source de navigateur d'OBS",
+      "lists": "La liste d'utilisateurs ignorés et les récompenses mises en sourdine",
+      "reward": "La récompense Channel Points et les paramètres des spectateurs",
+      "twitchOnly": "Les paramètres des fonctionnalités qu'AltStream n'a pas, comme les cheers, les séries de visionnage, les followers et YouTube",
+      "values": "Un mode ou une autorisation qu'AltStream ne prend pas en charge, comme Cheers et récompenses uniquement ou VIP uniquement"
+    },
+    "importReplace": "L'importation remplace les paramètres déjà présents sur votre chaîne AltStream. Avant cela, le tableau de bord vous demande de confirmer. Le tableau de bord ne modifie pas votre chaîne Twitch. Si votre chaîne Twitch n'a aucun paramètre TTS, le tableau de bord l'indique et ne copie rien.",
+    "rewardTitle": "Récompense TTS",
+    "rewardIntro": "WildcatTTS ne peut pas créer ni modifier de récompenses sur AltStream. Vous créez la récompense dans AltStream, puis vous la choisissez dans le tableau de bord.",
+    "rewardSteps": {
+      "create": "Dans AltStream, accédez à <strong>Settings</strong>, puis sélectionnez <strong>Channel Points</strong>. Créez une récompense et activez <strong>Requires Text</strong>. Le bot lit le texte du spectateur.",
+      "card": "Dans le tableau de bord, accédez à la carte <strong>Channel Points → TTS</strong>.",
+      "refresh": "Sélectionnez <strong>Actualiser la liste</strong>.",
+      "choose": "Dans la liste <strong>Récompense TTS</strong>, choisissez votre récompense.",
+      "save": "Sélectionnez <strong>Enregistrer</strong>."
+    },
+    "rewardResult": "Lorsqu'un spectateur utilise la récompense, le bot lit le message à voix haute et marque l'échange comme honoré. Si le bot ne peut pas lire le message, il rembourse les points. Par exemple, le bot ne peut pas lire un message vide ou un message contenant un mot interdit.",
+    "rewardStop": "Pour arrêter de lire une récompense, sélectionnez <strong>Ne plus utiliser cette récompense</strong>. La récompense reste sur AltStream.",
+    "eventsTitle": "Événements du stream",
+    "eventsIntro": "WildcatTTS peut annoncer ces événements AltStream :",
+    "events": {
+      "tips": "Pourboires",
+      "members": "Adhésions (abonnements)",
+      "shop": "Commandes de la boutique",
+      "raids": "Raids entrants",
+      "rewards": "Échanges de récompenses"
+    },
+    "eventsSwitches": "L'interrupteur <strong>Annoncer les événements</strong> contrôle les quatre premiers événements. L'interrupteur <strong>Annoncer les échanges de récompenses</strong> contrôle les échanges de récompenses.",
+    "eventsMessage": "Si un pourboire ou une adhésion inclut un message, le bot lit le message après l'annonce. Le bot ignore un message qui contient un mot interdit.",
+    "viewersTitle": "Spectateurs",
+    "viewers": "Les données des spectateurs sont séparées sur chaque plateforme. Les paramètres de voix d'un spectateur Twitch ne sont pas transférés vers AltStream. Les voix des spectateurs, les désinscriptions et les listes d'utilisateurs ignorés fonctionnent avec les comptes AltStream.",
+    "viewerSettings": "Un spectateur AltStream change de voix avec les commandes de chat <span class=\"inline-code\">!tts</span>. Pour l'instant, la page web des paramètres des spectateurs est réservée aux spectateurs Twitch.",
+    "pronouns": "Lorsque le bot lit un message qui accompagne un événement, il utilise les pronoms du profil AltStream du spectateur.",
+    "botsTitle": "Messages d'autres bots",
+    "bots": "Par défaut, WildcatTTS ne lit pas les messages des bots sur AltStream. Cela inclut WildcatSage. Pour lire les messages des autres bots, activez <strong>Lire les messages des bots</strong> dans le tableau de bord. WildcatTTS ne lit jamais ses propres messages.",
+    "differencesTitle": "Différences par rapport à Twitch",
+    "differencesIntro": "Ces fonctionnalités fonctionnent sur Twitch. Sur AltStream, elles fonctionnent différemment ou ne sont pas disponibles.",
+    "differencesCaption": "Différences entre Twitch et AltStream pour WildcatTTS",
+    "table": {
+      "feature": "Fonctionnalité",
+      "twitch": "Twitch",
+      "altstream": "AltStream"
+    },
+    "diff": {
+      "signIn": {
+        "feature": "Connexion",
+        "twitch": "Se connecter avec Twitch",
+        "altstream": "Se connecter avec un jeton de bot"
+      },
+      "account": {
+        "feature": "Compte du bot",
+        "twitch": "Le compte WildcatTTS. Si le bot ne répond pas, nommez-le modérateur.",
+        "altstream": "Le nom de votre jeton, avec un badge BOT. Aucune étape de modération."
+      },
+      "cheers": {
+        "feature": "Cheers et bits, y compris le mode Cheers et récompenses uniquement",
+        "twitch": "Oui",
+        "altstream": "Non disponible. Le bot annonce les pourboires à la place."
+      },
+      "follows": {
+        "feature": "Événements de suivi et Anonymiser les nouveaux followers",
+        "twitch": "Oui",
+        "altstream": "Non disponible"
+      },
+      "vip": {
+        "feature": "Rôle VIP et autorisation VIP uniquement",
+        "twitch": "Oui",
+        "altstream": "Non disponible"
+      },
+      "streaks": {
+        "feature": "Séries de visionnage",
+        "twitch": "Oui",
+        "altstream": "Non disponible"
+      },
+      "gifts": {
+        "feature": "Abonnements offerts",
+        "twitch": "Oui",
+        "altstream": "Non disponible"
+      },
+      "events": {
+        "feature": "Événements annoncés par le bot",
+        "twitch": "Cheers, followers, abonnements, abonnements offerts, séries de visionnage, raids, échanges de récompenses",
+        "altstream": "Pourboires, adhésions, commandes de boutique, raids, échanges de récompenses"
+      },
+      "youtube": {
+        "feature": "Chat YouTube comme deuxième chat",
+        "twitch": "Oui",
+        "altstream": "Non disponible"
+      },
+      "reward": {
+        "feature": "Récompense TTS",
+        "twitch": "Le tableau de bord crée la récompense et définit son titre, son coût et ses limites.",
+        "altstream": "Vous créez la récompense dans AltStream et vous la choisissez dans le tableau de bord."
+      },
+      "viewerPage": {
+        "feature": "Page web pour les paramètres des spectateurs",
+        "twitch": "Oui",
+        "altstream": "Non disponible pour le moment. Les spectateurs utilisent les commandes <span class=\"inline-code\">!tts</span>."
+      },
+      "emote": {
+        "feature": "<span class=\"inline-code\">!tts emote</span>",
+        "twitch": "Oui",
+        "altstream": "Non disponible. Le bot le dit dans le chat."
+      },
+      "bots": {
+        "feature": "Interrupteur Lire les messages des bots",
+        "twitch": "Pas dans le tableau de bord",
+        "altstream": "Dans le tableau de bord. Il est désactivé par défaut."
+      }
+    },
+    "troubleshootingTitle": "Dépannage",
+    "trouble": {
+      "approvalQ": "Le tableau de bord indique que votre chaîne n'est pas autorisée ?",
+      "approvalA": "WildcatTTS approuve les chaînes une par une. <a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">Demandez l'accès via le formulaire de contact</a>. Une fois que WildcatTTS a approuvé votre chaîne, connectez-vous à nouveau.",
+      "tokenQ": "Le tableau de bord refuse votre jeton ?",
+      "tokenA": "Copiez le jeton entier. Il commence par <span class=\"inline-code\">as_bot_</span>. Créez le jeton avec le compte propriétaire de la chaîne. Si vous avez révoqué le jeton dans AltStream, générez-en un nouveau. Si le tableau de bord indique qu'AltStream n'a pas répondu ou que vous avez effectué trop de tentatives, attendez une minute et réessayez.",
+      "expiredQ": "Le tableau de bord indique que votre connexion AltStream a expiré ou a été révoquée ?",
+      "expiredA": "AltStream n'accepte plus votre jeton. Générez un nouveau jeton de bot dans AltStream. Sélectionnez ensuite <strong>Se reconnecter</strong> et utilisez le nouveau jeton.",
+      "silentQ": "Le bot ne parle pas ou ne répond pas ?",
+      "silentA": "Assurez-vous que le tableau de bord indique que le service TTS est actif. Si ce n'est pas le cas, sélectionnez <strong>Activer le service TTS</strong>. Si le tableau de bord indique que le bot ne peut pas se connecter à votre chat AltStream, attendez un instant et réessayez. Suivez ensuite les étapes dans <a href=\"tts-troubleshooting.html\" class=\"default-link-style\">Dépannage</a>.",
+      "otherBotQ": "Le TTS lit WildcatSage ou un autre bot à voix haute ?",
+      "otherBotA": "Désactivez <strong>Lire les messages des bots</strong> dans le tableau de bord. Cet interrupteur est désactivé par défaut.",
+      "refundQ": "Une personne a reçu un remboursement pour la récompense TTS ?",
+      "refundA": "Lorsque le bot ne peut pas lire le message, il rembourse les points. Le message peut être vide, trop long, ou contenir un mot interdit ou un lien bloqué. La personne peut aussi être en sourdine sur votre chaîne.",
+      "rewardQ": "La liste des récompenses TTS ne contient aucune récompense ?",
+      "rewardA": "Créez la récompense dans AltStream. Sélectionnez ensuite <strong>Actualiser la liste</strong> dans le tableau de bord.",
+      "helpQ": "Besoin d'aide ?",
+      "helpA": "Contactez le développeur via le <a href=\"https://parfaitfair.com/#contact\" class=\"default-link-style\" target=\"_blank\" rel=\"noopener noreferrer\">formulaire de contact</a>."
+    }
   }
 }
