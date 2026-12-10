@@ -152,6 +152,18 @@
       "statusDesc": "（現在の指示を表示します）",
       "notes": "ガイダンスは、どのメッセージを取り上げたいかを Spotlight モードに伝えるテキストです。最大 300 文字まで入力できます。このテキストでは、取り上げたいメッセージの種類を増やしたり、特定の種類を除外したりできます。モデルは、性的または失礼なメッセージ、個人情報、スパムを選択しません。TTS はガイダンスを読み上げず、他のモードには影響しません。Web Dashboard でもガイダンスを設定できます。ダッシュボードには、OBS ブラウザソースに表示するカードのスイッチがあります。カードには、TTS が選ばれたメッセージを読み上げている間、視聴者とメッセージが表示されます。ダッシュボードには、直近で選ばれたメッセージの一覧も表示されます。カードをオンにする前から開いていたブラウザソースは更新してください。カード用にブラウザソースのサイズと位置を設定してください。<a href=\"tts-setup.html#web-dashboard-obssetup\">OBS ブラウザソースの設定</a>を参照してください。"
     },
+    "ttsMaxLength": {
+      "name": "!tts maxlength <数値|off>",
+      "description": "TTSが読み上げるメッセージの文字数制限を設定します。",
+      "usage": {
+        "example": "!tts maxlength 150",
+        "off": "!tts maxlength off",
+        "status": "!tts maxlength"
+      },
+      "offDesc": "(制限を解除)",
+      "statusDesc": "(現在の制限を表示)",
+      "notes": "制限は20〜500文字の数値です。Channel Points TTSメッセージが制限を超えている場合、TTSは読み上げません。ボットはポイントを払い戻し、チャットで視聴者に伝えます。TTSはそれ以外のすべてのメッセージを制限まで読み上げ、最後の完全な単語で停止します。これはチャットメッセージ、<span class=\"inline-code\">!tts</span> メッセージ、チアーメッセージに適用されます。ビッツは払い戻しできないため、TTSがその長さを理由にチアーメッセージをスキップすることはありません。Web Dashboardでも制限を設定できます。視聴者がわかるように、報酬のプロンプトに制限を記載してください。"
+    },
     "ttsPermission": {
       "name": "!tts permission [everyone|all|subs|vip|mods]",
       "description": "TTSが読み上げるチャットメッセージと!ttsメッセージの対象者を設定します。",
@@ -187,11 +199,11 @@
       "step1": "<strong>配信者設定:</strong> ダッシュボードで機能を有効にします。",
       "step2": "<strong>報酬作成:</strong> ボットがTwitchチャンネルにカスタムチャンネルポイント報酬を自動作成します。",
       "step3": "<strong>視聴者引き換え:</strong> 視聴者がメッセージを入力して報酬を引き換えるとTTSが読み上げます。",
-      "step4": "<strong>コンテンツポリシー:</strong> 文字数制限、リンク遮断、禁止用語でテキストをフィルタリングします。",
+      "step4": "コンテンツポリシー: リンクのブロックと禁止ワードでテキストをフィルタリングします。ボットはポリシーで拒否されたメッセージを払い戻します。",
       "configOptions": "設定オプション:",
       "basicSettings": "<strong>基本設定:</strong> 報酬名、必要ポイント、プロンプト、キュー設定。",
       "advancedSettings": "<strong>高度な設定:</strong> 全体クールダウン、配信ごと制限、ユーザーごと制限。",
-      "contentPolicy": "<strong>コンテンツポリシー:</strong> 最小/最大文字数、リンク遮断、禁止用語リスト。",
+      "contentPolicy": "コンテンツポリシー: リンクのブロックと禁止ワード。ダッシュボードの文字数制限設定も適用されます。ボットは制限を超えたメッセージを払い戻します。",
       "skipQueue": "報酬キューをスキップ:",
       "skipQueueDefault": "<strong>初期設定:</strong> 即時TTS再生のため初期状態で有効になっています。",
       "skipQueueEnabled": "<strong>有効時:</strong> TTSが各引き換えを承認し、すぐに再生します。確認する必要はありません。",
@@ -646,6 +658,8 @@
     "settingAnnounceQueuedRedeemsDesc": "承認を待たずに、キューに入ったチャンネルポイントリワードを即座に通知します。",
     "settingUrlTitle": "完全なURLを読み上げる:",
     "settingUrlDesc": "URLを全文読み上げるか、ドメイン名のみ読み上げるかを設定します。",
+    "settingCharacterLimitTitle": "文字数制限:",
+    "settingCharacterLimitDesc": "TTSが読み上げるメッセージの最大長を設定します。ボットは制限を超えたChannel Points TTSメッセージを払い戻します。TTSはそれ以外のすべてのメッセージを制限まで読み上げます。",
     "settingReadCommandsTitle": "チャットコマンドの読み上げ:",
     "settingReadCommandsDesc": "「すべてのチャットメッセージ」モードで「!」で始まるチャットメッセージを読み上げるかスキップします。!ttsは常に機能します。",
     "settingBitsTitle": "Cheers:",
@@ -854,6 +868,7 @@
     "cheersTitle": "チアー通知とCheermoteの除外",
     "cheersText": "視聴者がビッツを寄付（チアー）した際、TTSはメッセージから Cheer100 や Party1 などのCheermote名を自動的に除外します。視聴者が入力したカスタムメッセージのみを読み上げます。",
     "cheersToggleText": "両方のスイッチはWeb DashboardのCheersカードにあります。Announce Cheersは「ユーザーがBitsをCheerしました」アラートのオン/オフを切り替えます。Read Cheer Messagesは添付メッセージの読み上げのオン/オフを切り替えます。視聴者が有料で使用しているため、CheerメッセージはすべてのTTSモードで読み上げられ、TTS Permissionによる制限を受けません。",
+    "cheersLimitText": "チャンネルに文字数制限がある場合、TTSはチアーメッセージを制限まで読み上げます。ビッツは払い戻しできないため、TTSがその長さを理由にチアーメッセージをスキップすることはありません。",
     "redemptionsTitle": "リワード通知と承認待ちリワードの読み上げ",
     "redemptionsText": "視聴者がチャンネルポイントリワードを引き換えると、TTSがリワード名とメッセージを読み上げます。",
     "redemptionsToggleText": "Webダッシュボードの「リワード引き換えを通知」スイッチで、引き換え通知のオン/オフを切り替えられます。",
