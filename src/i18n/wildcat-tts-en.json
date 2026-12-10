@@ -152,6 +152,18 @@
       "statusDesc": "(shows the current guidance)",
       "notes": "The guidance is text that tells Spotlight mode which messages you like. It has a maximum of 300 characters. The text can ask for more kinds of message, and it can rule kinds out. The model never picks sexual or rude messages, personal data or spam. TTS does not read the guidance aloud, and it has no effect in other modes. You can also set the guidance in the Web Dashboard. The dashboard has a switch for a card in the OBS browser source. The card shows the viewer and the message while TTS reads a pick. The dashboard also lists the latest picks. Refresh a browser source that was already open before you turn on the card. Set the size and the position of the browser source for the card. See <a href=\"tts-setup.html#web-dashboard-obssetup\">OBS Browser Source Setup</a>."
     },
+      "ttsMaxLength": {
+        "name": "!tts maxlength <number|off>",
+        "description": "Sets a character limit for the messages that TTS reads.",
+        "usage": {
+          "example": "!tts maxlength 150",
+          "off": "!tts maxlength off",
+          "status": "!tts maxlength"
+        },
+        "offDesc": "(removes the limit)",
+        "statusDesc": "(shows the current limit)",
+        "notes": "The limit is a number from 20 to 500 characters. If a Channel Points TTS message is over the limit, TTS does not read it. The bot refunds the points and tells the viewer in chat. TTS reads every other message up to the limit and stops at the last whole word. This applies to chat messages, <span class=\"inline-code\">!tts</span> messages and cheer messages. Bits cannot be refunded, so TTS never skips a cheer message because of its length. You can also set the limit in the Web Dashboard. Put the limit in the prompt of your reward, so that viewers know it."
+      },
     "ttsPermission": {
       "name": "!tts permission [everyone|all|subs|vip|mods]",
       "description": "Sets whose chat messages and !tts messages TTS speaks.",
@@ -187,11 +199,11 @@
       "step1": "Streamer Setup: Turn on the feature in the dashboard.",
       "step2": "Reward Creation: The bot creates a custom Channel Point reward on your Twitch channel.",
       "step3": "Viewer Redemption: Viewers redeem the reward with a message that TTS speaks.",
-      "step4": "Content Policy: Filter text with length limits, link blocking, and banned words.",
+      "step4": "Content Policy: Filter text with link blocking and banned words. The bot refunds a message that the policy refuses.",
       "configOptions": "Configuration Options:",
       "basicSettings": "Basic Settings: Reward title, cost in points, prompt text, and queue settings.",
       "advancedSettings": "Advanced Settings: Global cooldown, stream limit, and user limit.",
-      "contentPolicy": "Content Policy: Minimum and maximum message length, link blocking, and banned words.",
+      "contentPolicy": "Content Policy: Link blocking and banned words. The Character Limit setting of the dashboard also applies. The bot refunds a message over the limit.",
       "skipQueue": "Skip the Reward Queue:",
       "skipQueueDefault": "Default Setting: This option is on by default for immediate TTS playback.",
       "skipQueueEnabled": "When On: TTS approves each redemption and plays it at once. You do not need to review it.",
@@ -646,6 +658,8 @@
     "settingAnnounceQueuedRedeemsDesc": "Announce queued channel point rewards immediately without waiting for approval.",
     "settingUrlTitle": "Read Full URLs:",
     "settingUrlDesc": "Read full web links or only domain names.",
+    "settingCharacterLimitTitle": "Character Limit:",
+    "settingCharacterLimitDesc": "Set the longest message that TTS reads. The bot refunds a Channel Points TTS message over the limit. TTS reads every other message up to the limit.",
     "settingReadCommandsTitle": "Read Chat Commands:",
     "settingReadCommandsDesc": "Read or skip chat messages that start with \"!\" in All Chat Messages mode. !tts always works.",
     "settingBitsTitle": "Cheers:",
@@ -854,6 +868,7 @@
     "cheersTitle": "Cheer Announcements & Cheermote Filtering",
     "cheersText": "When a viewer cheers bits, TTS automatically strips cheermote names like Cheer100 or Party1 from the message. TTS only reads the viewer's custom message.",
     "cheersToggleText": "Both switches are in the Cheers card of the Web Dashboard. Announce Cheers turns the \"User cheered bits\" alert on or off. Read Cheer Messages turns reading the attached message on or off. Cheer messages are read in every TTS mode and are not limited by TTS Permission, because the viewer paid for them.",
+    "cheersLimitText": "If the channel has a character limit, TTS reads a cheer message up to the limit. Bits cannot be refunded, so TTS never skips a cheer message because of its length.",
     "redemptionsTitle": "Reward Announcements & Queued Redeems",
     "redemptionsText": "When a viewer redeems a channel point reward, TTS speaks an alert with the reward title and the viewer message.",
     "redemptionsToggleText": "Use the Announce Reward Redeems switch in the Web Dashboard to turn redemption alerts on or off.",

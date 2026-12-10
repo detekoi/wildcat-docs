@@ -152,6 +152,18 @@
       "statusDesc": "(affiche la consigne actuelle)",
       "notes": "Les instructions sont un texte qui indique au mode Spotlight quels messages vous aimez. Ce texte contient au maximum 300 caractères. Il peut demander plus de types de messages ou en exclure certains. Le modèle ne choisit jamais de messages sexuels ou grossiers, de données personnelles ni de spam. TTS ne lit pas les instructions à voix haute et elles n'ont aucun effet dans les autres modes. Vous pouvez aussi définir les instructions dans le Web Dashboard. Le tableau de bord dispose d'un interrupteur pour afficher une carte dans la source navigateur OBS. La carte affiche la personne qui regarde et le message pendant que TTS lit un choix. Le tableau de bord liste aussi les derniers choix. Actualisez toute source navigateur déjà ouverte avant d'activer la carte. Réglez la taille et la position de la source navigateur pour la carte. Voir <a href=\"tts-setup.html#web-dashboard-obssetup\">Configuration de la source navigateur OBS</a>."
     },
+    "ttsMaxLength": {
+      "name": "!tts maxlength <nombre|off>",
+      "description": "Définit une limite de caractères pour les messages lus par TTS.",
+      "usage": {
+        "example": "!tts maxlength 150",
+        "off": "!tts maxlength off",
+        "status": "!tts maxlength"
+      },
+      "offDesc": "(supprime la limite)",
+      "statusDesc": "(affiche la limite actuelle)",
+      "notes": "La limite est un nombre de 20 à 500 caractères. Si un message TTS Channel Points dépasse la limite, TTS ne le lit pas. Le bot rembourse les points et prévient la personne dans le chat. TTS lit tous les autres messages jusqu'à la limite et s'arrête au dernier mot entier. Cela s'applique aux messages du chat, aux messages <span class=\"inline-code\">!tts</span> et aux messages de cheer. Les Bits ne peuvent pas être remboursés, donc TTS n'ignore jamais un message de cheer à cause de sa longueur. Vous pouvez aussi définir la limite dans le Web Dashboard. Indiquez la limite dans l'invite de votre récompense pour que votre audience la connaisse."
+    },
     "ttsPermission": {
       "name": "!tts permission [everyone|all|subs|vip|mods]",
       "description": "Définit les utilisateurs dont TTS lit les messages de chat et les messages !tts.",
@@ -187,11 +199,11 @@
       "step1": "<strong>Configuration Streamer :</strong> Activez la fonctionnalité dans le tableau de bord.",
       "step2": "<strong>Création de Récompense :</strong> Le bot crée une récompense personnalisée de Points de chaîne sur votre chaîne Twitch.",
       "step3": "<strong>Échange Spectateur :</strong> Les spectateurs échangent la récompense avec un message lu par le TTS.",
-      "step4": "<strong>Politique de Contenu :</strong> Filtrez le texte avec limites de longueur, blocage de liens et mots interdits.",
+      "step4": "Politique de contenu : filtrer le texte avec le blocage de liens et les mots interdits. Le bot rembourse tout message refusé par la politique.",
       "configOptions": "Options de Configuration :",
       "basicSettings": "<strong>Paramètres de Base :</strong> Titre de la récompense, coût en points, invite et options de file d'attente.",
       "advancedSettings": "<strong>Paramètres Avancés :</strong> Délai de récupération global, limite par stream et limite par utilisateur.",
-      "contentPolicy": "<strong>Politique de Contenu :</strong> Longueur min/max du message, blocage de liens et mots interdits.",
+      "contentPolicy": "Politique de contenu : blocage de liens et mots interdits. Le paramètre Limite de caractères du tableau de bord s'applique également. Le bot rembourse tout message qui dépasse la limite.",
       "skipQueue": "Sauter la File d'Attente :",
       "skipQueueDefault": "<strong>Option par Défaut :</strong> Cette option est activée par défaut pour une lecture TTS immédiate.",
       "skipQueueEnabled": "<strong>Si activée :</strong> TTS approuve chaque échange et le lit aussitôt. Vous n'avez pas besoin de le vérifier.",
@@ -646,6 +658,8 @@
     "settingAnnounceQueuedRedeemsDesc": "Annoncez immédiatement les récompenses de points de chaîne en file d'attente sans attendre d'approbation.",
     "settingUrlTitle": "Lire les URLs complètes :",
     "settingUrlDesc": "Lisez les liens web complets ou uniquement les noms de domaine.",
+    "settingCharacterLimitTitle": "Limite de caractères :",
+    "settingCharacterLimitDesc": "Définissez la longueur maximale des messages lus par TTS. Le bot rembourse tout message TTS Channel Points qui dépasse la limite. TTS lit tous les autres messages jusqu'à la limite.",
     "settingReadCommandsTitle": "Read Chat Commands :",
     "settingReadCommandsDesc": "Lit ou ignore les messages du chat qui commencent par « ! » en mode Tous les messages du chat. !tts fonctionne toujours.",
     "settingBitsTitle": "Cheers :",
@@ -854,6 +868,7 @@
     "cheersTitle": "Annonces de Cheers et Filtrage des Cheermotes",
     "cheersText": "Lorsqu'un spectateur envoie des bits (cheer), le TTS supprime automatiquement les noms de cheermotes comme Cheer100 ou Party1 du message. Le TTS lit uniquement le message personnalisé du spectateur.",
     "cheersToggleText": "Les deux commutateurs se trouvent dans la carte Cheers du Web Dashboard. Announce Cheers active ou désactive l'alerte « User cheered bits ». Read Cheer Messages active ou désactive la lecture du message associé. Les messages de cheer sont lus dans tous les modes TTS et ne sont pas limités par TTS Permission, car le spectateur a payé pour ceux-ci.",
+    "cheersLimitText": "Si la chaîne a une limite de caractères, TTS lit un message de cheer jusqu'à la limite. Les Bits ne peuvent pas être remboursés, donc TTS n'ignore jamais un message de cheer à cause de sa longueur.",
     "redemptionsTitle": "Annonces de récompenses et échanges en file d'attente",
     "redemptionsText": "Lorsqu'un spectateur échange une récompense de points de chaîne, TTS énonce une alerte avec le titre de la récompense et le message du spectateur.",
     "redemptionsToggleText": "Utilisez le bouton Annoncer les récompenses dans le tableau de bord pour activer ou désactiver les alertes d'échange.",

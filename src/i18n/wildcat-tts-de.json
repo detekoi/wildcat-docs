@@ -152,6 +152,18 @@
       "statusDesc": "(zeigt die aktuelle Vorgabe an)",
       "notes": "Die Anweisung ist ein Text, der dem Spotlight-Modus mitteilt, welche Nachrichten Ihnen gefallen. Er darf maximal 300 Zeichen lang sein. Der Text kann mehr Arten von Nachrichten anfordern und bestimmte Arten ausschließen. Das Modell wählt niemals sexuelle oder unhöfliche Nachrichten, personenbezogene Daten oder Spam aus. TTS liest die Anweisung nicht vor, und sie hat in anderen Modi keine Wirkung. Sie können die Anweisung auch im Web Dashboard festlegen. Das Dashboard hat einen Schalter für eine Karte in der OBS-Browserquelle. Die Karte zeigt die zuschauende Person und die Nachricht, während TTS eine Auswahl vorliest. Das Dashboard listet auch die neuesten Auswahlen auf. Aktualisieren Sie eine Browserquelle, die bereits geöffnet war, bevor Sie die Karte einschalten. Legen Sie die Größe und Position der Browserquelle für die Karte fest. Siehe <a href=\"tts-setup.html#web-dashboard-obssetup\">Einrichtung der OBS-Browserquelle</a>."
     },
+    "ttsMaxLength": {
+      "name": "!tts maxlength <Zahl|off>",
+      "description": "Legt ein Zeichenlimit für Nachrichten fest, die TTS vorliest.",
+      "usage": {
+        "example": "!tts maxlength 150",
+        "off": "!tts maxlength off",
+        "status": "!tts maxlength"
+      },
+      "offDesc": "(entfernt das Limit)",
+      "statusDesc": "(zeigt das aktuelle Limit)",
+      "notes": "Das Limit ist eine Zahl von 20 bis 500 Zeichen. Wenn eine TTS-Nachricht per Channel Points über dem Limit liegt, liest TTS sie nicht vor. Der Bot erstattet die Punkte und informiert die Person im Chat. TTS liest jede andere Nachricht bis zum Limit vor und stoppt beim letzten ganzen Wort. Dies gilt für Chatnachrichten, <span class=\"inline-code\">!tts</span>-Nachrichten und Cheer-Nachrichten. Bits können nicht erstattet werden, daher überspringt TTS eine Cheer-Nachricht nie wegen ihrer Länge. Du kannst das Limit auch im Web Dashboard festlegen. Nenne das Limit in der Beschreibung deiner Belohnung, damit Zuschauende es wissen."
+    },
     "ttsPermission": {
       "name": "!tts permission [everyone|all|subs|vip|mods]",
       "description": "Legt fest, wessen Chatnachrichten und !tts-Nachrichten TTS vorliest.",
@@ -187,11 +199,11 @@
       "step1": "<strong>Streamer-Einrichtung:</strong> Aktiviere die Funktion im Dashboard.",
       "step2": "<strong>Belohnung erstellen:</strong> Der Bot erstellt eine benutzerdefinierte Kanalpunkte-Belohnung auf deinem Twitch-Kanal.",
       "step3": "<strong>Zuschauer-Einlösung:</strong> Zuschauer lösen die Belohnung mit einer Nachricht ein, die TTS vorliest.",
-      "step4": "<strong>Inhaltsrichtlinie:</strong> Texte filtern mit Längenbegrenzung, Link-Blockierung und verbotenen Wörtern.",
+      "step4": "Inhaltsrichtlinie: Text mit Link-Blockierung und verbotenen Wörtern filtern. Der Bot erstattet eine Nachricht, die die Richtlinie ablehnt.",
       "configOptions": "Konfigurationsoptionen:",
       "basicSettings": "<strong>Grundeinstellungen:</strong> Belohnungstitel, Punktekosten, Eingabeaufforderung und Warteschlangen-Einstellungen.",
       "advancedSettings": "<strong>Erweiterte Einstellungen:</strong> Globaler Cooldown, Stream-Limit und Benutzer-Limit.",
-      "contentPolicy": "<strong>Inhaltsrichtlinie:</strong> Minimale/maximale Nachrichtenlänge, Link-Blockierung und verbotene Wörter.",
+      "contentPolicy": "Inhaltsrichtlinie: Link-Blockierung und verbotene Wörter. Die Einstellung Zeichenlimit des Dashboards gilt ebenfalls. Der Bot erstattet eine Nachricht über dem Limit.",
       "skipQueue": "Warteschlange überspringen:",
       "skipQueueDefault": "<strong>Standardeinstellung:</strong> Diese Option ist standardmäßig aktiviert für sofortige TTS-Wiedergabe.",
       "skipQueueEnabled": "<strong>Wenn aktiviert:</strong> TTS genehmigt jede Einlösung und spielt sie sofort ab. Du musst sie nicht prüfen.",
@@ -646,6 +658,8 @@
     "settingAnnounceQueuedRedeemsDesc": "Kündige Belohnungen in der Twitch-Warteschlange sofort an, ohne auf die Genehmigung zu warten.",
     "settingUrlTitle": "Vollständige URLs vorlesen:",
     "settingUrlDesc": "Lies vollständige Weblinks oder nur Domain-Namen vor.",
+    "settingCharacterLimitTitle": "Zeichenlimit:",
+    "settingCharacterLimitDesc": "Lege die maximale Länge einer Nachricht fest, die TTS vorliest. Der Bot erstattet eine TTS-Nachricht per Channel Points, die über dem Limit liegt. TTS liest jede andere Nachricht bis zum Limit vor.",
     "settingReadCommandsTitle": "Chat-Befehle vorlesen:",
     "settingReadCommandsDesc": "Chat-Nachrichten, die mit „!“ beginnen, im Modus „Alle Chatnachrichten“ vorlesen oder überspringen. !tts funktioniert immer.",
     "settingBitsTitle": "Cheers:",
@@ -854,6 +868,7 @@
     "cheersTitle": "Cheer-Benachrichtigungen & Cheermote-Filterung",
     "cheersText": "Wenn ein Zuschauer Bits spendet (cheert), entfernt TTS automatisch Cheermote-Namen wie Cheer100 oder Party1 aus der Nachricht. TTS liest nur die persönliche Nachricht des Zuschauers vor.",
     "cheersToggleText": "Beide Schalter befinden sich auf der Cheers-Karte des Web Dashboard. „Announce Cheers“ schaltet die Benachrichtigung „Benutzer hat Bits gecheert“ ein oder aus. „Read Cheer Messages“ schaltet das Vorlesen der angehängten Nachricht ein oder aus. Cheer-Nachrichten werden in jedem TTS-Modus vorgelesen und nicht durch TTS Permission eingeschränkt, da der Zuschauer dafür bezahlt hat.",
+    "cheersLimitText": "Wenn der Kanal ein Zeichenlimit hat, liest TTS eine Cheer-Nachricht bis zum Limit vor. Bits können nicht erstattet werden, daher überspringt TTS eine Cheer-Nachricht nie wegen ihrer Länge.",
     "redemptionsTitle": "Kanalpunkte-Belohnungen & Warteschlange",
     "redemptionsText": "Wenn ein Zuschauer eine Kanalpunkte-Belohnung einlöst, spricht TTS eine Benachrichtigung mit dem Titel der Belohnung und der Nachricht des Zuschauers.",
     "redemptionsToggleText": "Verwenden Sie den Schalter Belohnungen ankündigen im Web-Dashboard, um Belohnungs-Benachrichtigungen ein- oder auszuschalten.",

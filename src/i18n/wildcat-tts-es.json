@@ -152,6 +152,18 @@
       "statusDesc": "(muestra la guía actual)",
       "notes": "La guía es un texto que indica al modo Spotlight qué mensajes te gustan. Tiene un máximo de 300 caracteres. El texto puede pedir más tipos de mensajes y puede descartar otros. El modelo nunca elige mensajes sexuales o groseros, datos personales ni spam. TTS no lee la guía en voz alta, y esta no tiene efecto en otros modos. También puedes configurar la guía en el Web Dashboard. El panel tiene un interruptor para una tarjeta en la fuente de navegador de OBS. La tarjeta muestra a la persona espectadora y el mensaje mientras TTS lee una selección. El panel también muestra una lista de las últimas selecciones. Actualiza una fuente de navegador que ya estaba abierta antes de activar la tarjeta. Configura el tamaño y la posición de la fuente de navegador para la tarjeta. Consulta <a href=\"tts-setup.html#web-dashboard-obssetup\">Configuración de la fuente de navegador de OBS</a>."
     },
+    "ttsMaxLength": {
+      "name": "!tts maxlength <número|off>",
+      "description": "Establece un límite de caracteres para los mensajes que lee TTS.",
+      "usage": {
+        "example": "!tts maxlength 150",
+        "off": "!tts maxlength off",
+        "status": "!tts maxlength"
+      },
+      "offDesc": "(elimina el límite)",
+      "statusDesc": "(muestra el límite actual)",
+      "notes": "El límite es un número de 20 a 500 caracteres. Si un mensaje de TTS de Channel Points supera el límite, TTS no lo lee. El bot reembolsa los puntos e informa al espectador en el chat. TTS lee todos los demás mensajes hasta el límite y se detiene en la última palabra completa. Esto se aplica a los mensajes del chat, los mensajes de <span class=\"inline-code\">!tts</span> y los mensajes de cheer. Los Bits no se pueden reembolsar, por lo que TTS nunca omite un mensaje de cheer por su longitud. También puedes establecer el límite en el Web Dashboard. Pon el límite en la descripción de tu recompensa para que los espectadores lo sepan."
+    },
     "ttsPermission": {
       "name": "!tts permission [everyone|all|subs|vip|mods]",
       "description": "Establece de qué usuarios lee TTS los mensajes de chat y los mensajes de !tts.",
@@ -187,11 +199,11 @@
       "step1": "<strong>Configuración del Streamer:</strong> Activa la función en el panel.",
       "step2": "<strong>Creación de Recompensa:</strong> El bot crea una recompensa personalizada de Puntos de Canal en tu canal de Twitch.",
       "step3": "<strong>Canje de Espectadores:</strong> Los espectadores canjean la recompensa con un mensaje que TTS lee en voz alta.",
-      "step4": "<strong>Política de Contenido:</strong> Filtra texto con límites de longitud, bloqueo de enlaces y palabras prohibidas.",
+      "step4": "Política de contenido: Filtra el texto con bloqueo de enlaces y palabras prohibidas. El bot reembolsa un mensaje que la política rechaza.",
       "configOptions": "Opciones de Configuración:",
       "basicSettings": "<strong>Ajustes Básicos:</strong> Título de la recompensa, coste en puntos, texto de solicitud y ajustes de cola.",
       "advancedSettings": "<strong>Ajustes Avanzados:</strong> Enfriamiento global, límite por stream y límite por usuario.",
-      "contentPolicy": "<strong>Política de Contenido:</strong> Longitud mínima y máxima del mensaje, bloqueo de enlaces y palabras prohibidas.",
+      "contentPolicy": "Política de contenido: Bloqueo de enlaces y palabras prohibidas. También se aplica el ajuste Límite de caracteres del panel. El bot reembolsa un mensaje que supere el límite.",
       "skipQueue": "Saltar la Cola de Recompensas:",
       "skipQueueDefault": "<strong>Ajuste por Defecto:</strong> Esta opción está activada por defecto para reproducción inmediata de TTS.",
       "skipQueueEnabled": "<strong>Cuando está activado:</strong> TTS aprueba cada canje y lo reproduce al instante. No necesitas revisarlo.",
@@ -646,6 +658,8 @@
     "settingAnnounceQueuedRedeemsDesc": "Anuncia recompensas de puntos de canal en cola de inmediato sin esperar aprobación.",
     "settingUrlTitle": "Leer URLs completas:",
     "settingUrlDesc": "Lee enlaces web completos o solo nombres de dominio.",
+    "settingCharacterLimitTitle": "Límite de caracteres:",
+    "settingCharacterLimitDesc": "Establece el mensaje más largo que lee TTS. El bot reembolsa un mensaje de TTS de Channel Points que supere el límite. TTS lee todos los demás mensajes hasta el límite.",
     "settingReadCommandsTitle": "Leer comandos de chat:",
     "settingReadCommandsDesc": "Lee u omite los mensajes de chat que empiezan con \"!\" en el modo Todos los mensajes del chat. !tts siempre funciona.",
     "settingBitsTitle": "Cheers:",
@@ -854,6 +868,7 @@
     "cheersTitle": "Anuncios de Cheers y filtrado de Cheermotes",
     "cheersText": "Cuando un espectador envía bits con un cheer, TTS elimina automáticamente los nombres de cheermotes como Cheer100 o Party1 del mensaje. TTS solo lee el mensaje personalizado del espectador.",
     "cheersToggleText": "Ambos interruptores están en la tarjeta Cheers del Web Dashboard. Announce Cheers activa o desactiva la alerta \"User cheered bits\". Read Cheer Messages activa o desactiva la lectura del mensaje adjunto. Los mensajes de cheer se leen en todos los modos de TTS y no están limitados por TTS Permission, porque el espectador pagó por ellos.",
+    "cheersLimitText": "Si el canal tiene un límite de caracteres, TTS lee un mensaje de cheer hasta el límite. Los Bits no se pueden reembolsar, por lo que TTS nunca omite un mensaje de cheer por su longitud.",
     "redemptionsTitle": "Anuncios de recompensas y canjes en cola",
     "redemptionsText": "Cuando un espectador canjea una recompensa de puntos de canal, TTS reproduce un aviso con el título de la recompensa y el mensaje del espectador.",
     "redemptionsToggleText": "Usa el interruptor Anunciar recompensas en el Panel Web para activar o desactivar las alertas de canje.",
