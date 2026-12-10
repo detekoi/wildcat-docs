@@ -340,6 +340,31 @@ extraScripts:
         </tbody>
         <tbody class="dropdown-group">
             <tr class="dropdown-summary">
+                <td data-i18n-key="commands.ttsMaxLength.name"><span class="mod-badge mod-badge-leading">Mod</span>!tts maxlength &lt;number|off&gt;</td>
+                <td data-i18n-key="commands.ttsMaxLength.description"><button type="button" class="dropdown-trigger" aria-expanded="false" aria-controls="dd-commands-ttsMaxLength"><span class="description-text">Sets a character limit for the messages that TTS reads.</span><span class="dropdown-toggle" aria-hidden="true">&#x25BC;</span></button></td>
+            </tr>
+            <tr class="dropdown-details" id="dd-commands-ttsMaxLength" hidden="until-found">
+                <td colspan="2">
+                    <div class="usage-line">
+                        <code data-i18n-cmd="commands.ttsMaxLength.usage.example">!tts maxlength 150</code>
+                    </div>
+                    <div class="usage-line">
+                        <code data-i18n-cmd="commands.ttsMaxLength.usage.off">!tts maxlength off</code>
+                        <span data-i18n="commands.ttsMaxLength.offDesc">(removes the limit)</span>
+                    </div>
+                    <div class="usage-line">
+                        <code data-i18n-cmd="commands.ttsMaxLength.usage.status">!tts maxlength</code>
+                        <span data-i18n="commands.ttsMaxLength.statusDesc">(shows the current limit)</span>
+                    </div>
+                    <p><strong data-i18n="commands.common.notes">Notes:</strong> <span
+                            data-i18n="commands.ttsMaxLength.notes">The limit is a number from 20 to 500 characters. If a Channel Points TTS message is over the limit, TTS does not read it. The bot refunds the points and tells the viewer in chat. TTS reads every other message up to the limit and stops at the last whole word. This applies to chat messages, <span class="inline-code">!tts</span> messages and cheer messages. Bits cannot be refunded, so TTS never skips a cheer message because of its length. You can also set the limit in the Web Dashboard. Put the limit in the prompt of your reward, so that viewers know it.</span></p>
+                    <p><strong data-i18n="commands.common.permission">Permission:</strong> <span
+                            data-i18n="commands.common.moderator">Moderator</span></p>
+                </td>
+            </tr>
+        </tbody>
+        <tbody class="dropdown-group">
+            <tr class="dropdown-summary">
                 <td data-i18n-key="commands.ttsPermission.name"><span class="mod-badge mod-badge-leading">Mod</span>!tts permission
                     [everyone|all|subs|vip|mods]</td>
                 <td data-i18n-key="commands.ttsPermission.description"><button type="button" class="dropdown-trigger" aria-expanded="false" aria-controls="dd-commands-ttsPermission"><span class="description-text">Sets whose chat messages and <span class="inline-code">!tts</span> messages TTS speaks.</span><span class="dropdown-toggle" aria-hidden="true">&#x25BC;</span></button></td>
@@ -430,14 +455,14 @@ extraScripts:
                         <li data-i18n="commands.channelPointsTTS.step1"><strong>Streamer Setup:</strong> Turn on the feature in the dashboard.</li>
                         <li data-i18n="commands.channelPointsTTS.step2"><strong>Reward Creation:</strong> The bot creates a custom Channel Point reward on your Twitch channel.</li>
                         <li data-i18n="commands.channelPointsTTS.step3"><strong>Viewer Redemption:</strong> Viewers redeem the reward with a message that TTS speaks.</li>
-                        <li data-i18n="commands.channelPointsTTS.step4"><strong>Content Policy:</strong> Filter text with length limits, link blocking, and banned words.</li>
+                        <li data-i18n="commands.channelPointsTTS.step4"><strong>Content Policy:</strong> Filter text with link blocking and banned words. The bot refunds a message that the policy refuses.</li>
                     </ol>
                     <p><strong data-i18n="commands.channelPointsTTS.configOptions">Configuration
                             Options:</strong></p>
                     <ul>
                         <li data-i18n="commands.channelPointsTTS.basicSettings"><strong>Basic Settings:</strong> Reward title, cost in points, prompt text, and queue settings.</li>
                         <li data-i18n="commands.channelPointsTTS.advancedSettings"><strong>Advanced Settings:</strong> Global cooldown, stream limit, and user limit.</li>
-                        <li data-i18n="commands.channelPointsTTS.contentPolicy"><strong>Content Policy:</strong> Minimum and maximum message length, link blocking, and banned words.</li>
+                        <li data-i18n="commands.channelPointsTTS.contentPolicy"><strong>Content Policy:</strong> Link blocking and banned words. The Character Limit setting of the dashboard also applies. The bot refunds a message over the limit.</li>
                     </ul>
                     <p><strong data-i18n="commands.channelPointsTTS.skipQueue">Skip the Reward Queue:</strong>
                     </p>
